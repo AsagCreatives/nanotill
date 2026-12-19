@@ -1,0 +1,38 @@
+NANO TECH: COMPLETE SITE (valuer, repair booking, staff area)
+==============================================================
+
+THIS ZIP IS THE WHOLE PROJECT. Upload everything in it to your GitHub repository (replace what is there),
+keeping the folders exactly as they are. At the top of the repo you should see:
+
+    package.json      netlify.toml      public/      netlify/functions/      lib/
+
+NETLIFY BUILD SETTINGS  (already set by netlify.toml; nothing to type in)
+    Build command:        leave empty
+    Publish directory:    public
+    Functions directory:  netlify/functions
+
+ENVIRONMENT VARIABLES  (Netlify > Site configuration > Environment variables, then redeploy)
+    STAFF_PASSWORD    REQUIRED. A long password. It unlocks  your-site/#staff  and the Admin tab.
+                      Without it nobody can log in to the staff area.
+    RAPIDAPI_KEY      Optional. Your Device Specs API key (more models, real colours and specs).
+                      Without it the built-in device lists are used. See README-DATA-SOURCE notes below.
+    NOTIFY_EMAIL      Optional. Where email alerts go (needs RESEND_API_KEY too).
+    RESEND_API_KEY    Optional. From resend.com.
+    EMAIL_FROM        Optional. e.g.  Nano Tech <alerts@yourdomain.com>
+                      (Your site currently has MAIL_FROM. This project reads EMAIL_FROM instead.)
+    SLACK_WEBHOOK_URL Optional. Slack alerts.
+    You can leave CHECKIMEI_API_KEY, SETUP_CODE and TZ_NAME as they are: this project does not use them.
+
+AFTER IT DEPLOYS
+    your-site/            opens on the NANO TECH screen with Begin
+    your-site/#staff      staff login (STAFF_PASSWORD), then Valuer / Inbox / Admin / Data tabs
+    your-site/#trade      straight to the trade-in valuer (good for a link from nano-tech.uk)
+    your-site/#repair     straight to the repair booking
+
+DEVICE DATA (optional)
+    Get a key with "Get Free API Key" at https://ds.gtgroup.dev/specs, add it as RAPIDAPI_KEY, redeploy,
+    then open your-site/#staff > Data. It should say "Connected" and list models per brand.
+    "Check one model" shows the fields the service sent. Optional tuning:
+        DEVICESPECS_MIN_YEAR (default: 6 years ago)   DEVICESPECS_MAX_PER_BRAND (default 70)
+        DEVICESPECS_DAILY_LOOKUPS (default 400)
+        DEVICESPECS_BASE_URL / DEVICESPECS_KEY_HEADER  only if your plan uses a direct address instead of RapidAPI

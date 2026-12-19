@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nano Tech Trade-In</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#0a0a0a;--mute:#5f5f5f;--line:#dcdcdc;--acc:#000;--acc-ink:#fff;--sel:#efefef;--dev:#c9c9c9;--scr:#1a1a1a;--warn:#8a4b05;--warnbg:#fbefdc;--bad:#c9303f;--okbg:#efefef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--card:#151515;--ink:#fafafa;--mute:#a5a5a5;--line:#333;--acc:#fff;--acc-ink:#000;--sel:#262626;--dev:#555;--scr:#050505;--warn:#f0b062;--warnbg:#33270f;--bad:#ff5d6c;--okbg:#222}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--card:#151515;--ink:#fafafa;--mute:#a5a5a5;--line:#333;--acc:#fff;--acc-ink:#000;--sel:#262626;--dev:#555;--scr:#050505;--warn:#f0b062;--warnbg:#33270f;--bad:#ff5d6c;--okbg:#222}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:1.5rem;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:0 0 4px}h3{font-size:1rem;margin:26px 0 10px}
+p.h{margin:0 0 14px;color:var(--mute);font-size:.92rem}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps div{flex:1;height:34px;display:flex;align-items:center;padding:0 12px;border-radius:17px;background:var(--line);color:var(--mute);font-size:.85rem}
+.steps .on{background:var(--acc);color:var(--acc-ink);font-weight:600}.steps .done{background:var(--sel);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.big{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opt{position:relative;font:inherit;text-align:left;margin:0;padding:16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt[aria-checked=true]{border-color:var(--acc);background:var(--sel)}
+.opt[aria-checked=true]::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--acc);font-weight:700}
+.opt strong{display:block}.opt small{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
+.opt svg{display:block;margin:0 auto 10px;max-height:150px;width:auto}
+.pills{display:flex;flex-wrap:wrap;gap:10px}.pills .opt{padding:12px 20px;border-radius:999px}
+.pills .opt[aria-checked=true]::after{display:none}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.quote{position:static!important}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.quote{position:sticky;top:12px}
+.hero{display:flex;gap:14px;align-items:center;margin-bottom:10px}.hero svg{height:110px;width:auto;flex:none}
+.offer{font-size:2.9rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:6px 0 10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.row span:first-child{color:var(--mute)}.neg{color:var(--bad)}
+.note{padding:10px 12px;border-radius:8px;font-size:.88rem;margin-top:10px;background:var(--okbg)}.note.w{background:var(--warnbg);color:var(--warn)}
+.back{font:inherit;background:none;border:0;color:var(--acc);cursor:pointer;padding:0;margin-bottom:10px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details{margin-top:18px;font-size:.88rem}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{padding:4px;text-align:left}td input,.m{width:76px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+select{width:100%;padding:8px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.opt.t svg{max-height:70px;margin-bottom:8px}.slide{max-width:760px;margin:0 auto}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.tag{display:inline-block;background:var(--sel);color:var(--acc);padding:2px 10px;border-radius:10px;font-size:.8rem;margin-bottom:8px}
+.go{font:inherit;margin-top:18px;padding:12px 24px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer;font-weight:600}.go.alt{background:transparent;border:2px solid var(--acc);color:var(--acc);width:100%}
+.ans{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.ans small{color:var(--mute)}
+.ed{font:inherit;background:var(--sel);color:var(--acc);border:0;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:600}
+.brand{background:#000;color:#fff;margin:-18px -16px 18px;padding:14px 20px;display:flex;align-items:baseline;gap:12px}
+.brand b{font-weight:800;letter-spacing:.14em;font-size:1.1rem}.brand span{color:#bbb;font-size:.85rem}
+h2,h3{font-weight:600}
+.steps div{background:var(--sel);border-radius:999px}.steps .on{background:#000;color:#fff}.steps .done{background:var(--card);border:1px solid var(--ink);color:var(--ink)}
+@media(prefers-color-scheme:dark){.steps .on{background:#fff;color:#000}}
+.opt{border:1.5px solid var(--line);border-radius:14px}.opt[aria-checked=true]{border-color:var(--ink);background:var(--card);box-shadow:0 0 0 1.5px var(--ink)}
+.opt[aria-checked=true]::after{color:var(--ink)}
+.pills .opt[aria-checked=true]{background:var(--ink);color:var(--card)}
+.opt[data-m]{padding:0;overflow:hidden;text-align:center}.opt[data-m] svg{margin:16px auto}.opt[data-m] strong{background:#000;color:#fff;padding:12px 10px;font-weight:600;font-size:.95rem}
+.opt[data-m][aria-checked=true]::after{display:none}
+.go,.ed{background:var(--ink);color:var(--card);font-weight:600}.ed{padding:6px 18px}.go.alt{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.bar i{background:var(--ink)}.tag{background:var(--sel);color:var(--ink)}
+.panel{border-radius:14px;border-color:var(--ink)}.note{border-left:3px solid var(--ink)}
+.row .neg{color:var(--bad)}
+.lg{height:54px;display:flex;align-items:center;margin-bottom:8px}
+.ic{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.go.wa{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
+.cr{display:flex;gap:8px;flex-wrap:wrap}.cr input{flex:1;min-width:120px}.cr .go{margin:0;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}.dis{opacity:.4;pointer-events:none}
+[hidden]{display:none!important}
+.bi{width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.5rem}
+.lg{height:64px;justify-content:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{height:52px;border-radius:999px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;color:var(--ink);background:transparent;padding:0 14px;cursor:pointer;transition:background .15s,color .15s}
+.pill.solid{background:var(--ink);color:var(--card)}.pill.off{background:transparent;color:var(--ink)}
+.pill.wide{width:100%;gap:8px}
+.ctr{justify-content:space-between;gap:6px;padding:0 6px 0 16px}
+.ctr input{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;width:100%;min-width:0;outline:none;padding:0}
+.ctr input::placeholder{color:var(--mute);font-weight:500}.ctr.ready input::placeholder{color:inherit}
+.ctr:focus-within{box-shadow:0 0 0 3px var(--line)}
+.ctr.ready{background:var(--ink);color:var(--card)}
+.sendb{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:inherit;border:1.5px solid currentColor;text-decoration:none}
+.sendb .ic{margin:0}.ctr.ready .sendb{background:var(--card);color:var(--ink);border-color:var(--card)}
+.sendb.dis{opacity:.45}
+.pin{width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);padding:0 18px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:12px;text-align:center}
+#view{max-width:860px;margin:0 auto;text-align:center}
+.slide{text-align:center}.back{display:block;text-align:left}
+.ans,.row,details{text-align:left}
+.grid{grid-template-columns:repeat(auto-fit,minmax(150px,210px));justify-content:center}
+.pills{justify-content:center}.opt{text-align:center}
+.hero{justify-content:center;text-align:left}.brand{justify-content:center}
+.steps{max-width:860px;margin-left:auto;margin-right:auto}
+button.pill{font:inherit;font-weight:600}
+.sbar{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.req{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;text-align:left}.req.dn{opacity:.55}
+.req pre{white-space:pre-wrap;font:inherit;font-size:.88rem;color:var(--mute);margin:6px 0}.req .rh{display:flex;justify-content:space-between;align-items:center}
+.kind{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--card)}
+.req .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.req .pill{height:42px;flex:1;min-width:150px}
+.done{padding:10px 0}.tick{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 10px}
+.swatch{display:block;width:46px;height:46px;border-radius:50%;margin:4px auto 10px;border:1.5px solid var(--ink)}
+.sw .opt{padding:14px 10px}
+.ic.big-ic{display:block;width:34px;height:34px;margin:0 auto 8px;vertical-align:0}
+.pills .opt .ic{display:inline-block;margin:0 6px 0 0;vertical-align:-4px}
+#adminHost iframe{display:block;width:100%;min-height:480px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
+
+#front{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;overflow:auto;-webkit-overflow-scrolling:touch;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#front[hidden],#front .fs[hidden]{display:none}
+#front .fs{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;position:relative}
+#fhome{background:#000;color:#fff}
+#fdoors{background:#fafafa;color:#0a0a0a}
+#front .fwm{line-height:.86}
+#front .fwm .fnano{font-size:clamp(54px,12vw,94px);font-weight:900;letter-spacing:-.02em}
+#front .fwm .ftech{font-size:clamp(19px,4.2vw,30px);font-weight:300;letter-spacing:.5em;margin-left:.5em}
+#front .frule{width:56px;height:2px;background:#fff;margin:24px auto 0;opacity:.85}
+#front .ftag{margin-top:16px;font-size:15px;color:#b5b5b5}
+#front .fbegin{margin-top:48px;width:min(360px,80vw);padding:16px 24px;font:600 17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#fff;color:#000;border:1.5px solid #fff;border-radius:0;cursor:pointer}
+#front .fbegin:active,#front .ftile:active{opacity:.85}
+#fdoors h1{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:0 0 32px}
+#front .ftiles{width:100%;max-width:520px}
+#front .ftile{display:block;position:relative;width:100%;margin:0 0 12px;padding:24px 44px;background:#fff;color:#0a0a0a;border:1.5px solid #000;border-radius:0;font:inherit;text-align:center;cursor:pointer}
+#front .ftile .ftl{display:block;font-size:20px;font-weight:700}
+#front .ftile .ftd{display:block;font-size:13.5px;color:#6b6b6b;margin-top:4px}
+#front .ftile .fch{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#acacac;font-size:20px;line-height:1}
+#fback{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px;background:none;border:0;font:500 16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#0a0a0a;padding:8px;cursor:pointer}
+.menurow{margin:-10px 0 8px}
+#tomenu{background:none;border:0;padding:6px 0;font:600 .85rem inherit;color:inherit;cursor:pointer;opacity:.75}
+</style></head><body><div id="front">
+<section id="fhome" class="fs">
+ <div class="fwm"><span class="fnano">NANO</span><br><span class="ftech">TECH</span></div>
+ <div class="frule"></div>
+ <div class="ftag">Trade-ins &amp; repairs</div>
+ <button class="fbegin" id="fbegin" type="button">Begin</button>
+</section>
+<section id="fdoors" class="fs" hidden>
+ <button id="fback" type="button">‹ Back</button>
+ <h1>How can we help?</h1>
+ <div class="ftiles">
+  <button class="ftile" id="dTrade" type="button"><span class="ftl">Trade in your device</span><span class="ftd">Get an instant price for your phone, tablet, watch or laptop</span><span class="fch">›</span></button>
+  <button class="ftile" id="dRepair" type="button"><span class="ftl">Book a repair</span><span class="ftd">Tell us what's wrong and we'll get back to you</span><span class="fch">›</span></button>
+  <button class="ftile" id="dStaff" type="button"><span class="ftl">Staff area</span><span class="ftd">Password required</span><span class="fch">›</span></button>
+ </div>
+</section>
+</div>
+<main>
+<div class="brand"><b>NANO TECH</b><span>Trade-in valuer</span></div><div class="menurow"><button id="tomenu" type="button">‹ Menu</button></div><div id="sb"></div><div class="steps" id="steps"></div><div id="view"></div><div id="adminHost" hidden></div>
+<template id="adminApp"><style>
+  :root{
+    --black:#000; --white:#fff; --ink:#0a0a0a; --paper:#fafafa;
+    --gray-900:#1a1a1a; --gray-700:#454545; --gray-500:#6b6b6b; --gray-400:#8a8a8a;
+    --gray-300:#acacac; --gray-200:#d8d8d8; --gray-100:#ededed;
+    --line:#000; --line-soft:#dcdcdc;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+    --text-2xs:11.5px; --text-xs:12.5px; --text-sm:13.5px; --text-base:15px; --text-md:16px;
+    --text-lg:17px; --text-xl:24px;
+    --text-display-sub:clamp(19px,4.2vw,30px); --text-display:clamp(54px,12vw,94px);
+
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+    --ease:cubic-bezier(.2,.7,.3,1); --dur:160ms;
+    --scr:#1a1a1a; --dev:#c9c9c9; --bg:#fafafa;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--font);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; line-height:1.42;
+  }
+  #app{min-height:100%;}
+  .screen{display:none; min-height:100vh; min-height:100dvh; flex-direction:column;}
+  .screen.active{display:flex;}
+  :focus-visible{outline:2px solid var(--black); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ *{transition-duration:0.01ms !important; animation-duration:0.01ms !important;} }
+
+  /* ---------- shared ---------- */
+  .topbar{
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center; column-gap:var(--sp-2);
+    padding:calc(var(--sp-4) + env(safe-area-inset-top,0px)) var(--sp-5) var(--sp-3);
+    flex-shrink:0;
+  }
+  .topbar .back{
+    justify-self:start; font-size:var(--text-md); font-weight:500; background:none; border:none; color:inherit;
+    padding:var(--sp-2) var(--sp-2) var(--sp-2) 0; cursor:pointer;
+  }
+  .topbar .brand-mini{justify-self:center; text-align:center; font-size:var(--text-xs); font-weight:800; letter-spacing:0.14em; white-space:nowrap;}
+  .topbar .side-link{justify-self:end; text-align:right; font-size:var(--text-sm); font-weight:600; background:none; border:none; color:inherit; text-decoration:underline; padding:var(--sp-2) 0 var(--sp-2) var(--sp-2); cursor:pointer;}
+
+  .btn{
+    display:block; width:100%; text-align:center; font-family:inherit;
+    font-size:var(--text-lg); font-weight:600; padding:var(--sp-4) var(--sp-5); border-radius:0;
+    border:1.5px solid var(--line); cursor:pointer; letter-spacing:0.01em;
+    transition:transform var(--dur) var(--ease), opacity var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .btn:active{transform:scale(0.98); opacity:0.85;}
+  .btn-dark{background:var(--black); color:var(--white); border-color:var(--black);}
+  .btn-light{background:var(--white); color:var(--black); border-color:var(--white);}
+  .btn-outline-dark{background:transparent; color:var(--black); border-color:var(--black);}
+  .btn-outline-light{background:transparent; color:var(--white); border-color:var(--white);}
+  .btn-ghost{background:none; border:none; color:inherit; text-decoration:underline; font-size:var(--text-base); font-weight:500; padding:var(--sp-2);}
+
+  .stack{display:flex; flex-direction:column; gap:var(--sp-3);}
+  .hint{font-size:var(--text-sm); color:var(--gray-500); line-height:1.5;}
+
+  /* ---------- home ---------- */
+  #home{background:var(--black); color:var(--white); align-items:center; justify-content:center; text-align:center; padding:var(--sp-6);}
+  .wordmark{line-height:0.86;}
+  .wordmark .nano{font-size:var(--text-display); font-weight:900; letter-spacing:-0.02em;}
+  .wordmark .tech{font-size:var(--text-display-sub); font-weight:300; letter-spacing:0.5em; margin-left:0.5em;}
+  .wordmark-rule{width:56px; height:2px; background:var(--white); margin:var(--sp-5) auto 0; opacity:0.85;}
+  .tagline{margin-top:var(--sp-4); font-size:var(--text-base); color:#b5b5b5; font-weight:400;}
+  #home .begin-btn{margin-top:var(--sp-7); width:min(360px,80vw);}
+  #home .foot-note{margin-top:var(--sp-5); font-size:var(--text-xs); color:#7a7a7a; max-width:280px;}
+
+  /* ---------- menu ---------- */
+  #menu .content{padding:var(--sp-2) var(--sp-5) var(--sp-6); flex:1; display:flex; flex-direction:column; justify-content:center; max-width:640px; width:100%; margin:0 auto;}
+  #menu h1{font-size:var(--text-xl); font-weight:700; margin-bottom:var(--sp-6); letter-spacing:-0.01em; text-align:center;}
+  .panel-grid{display:flex; flex-direction:column; gap:var(--sp-3);}
+  .action-panel{
+    position:relative; border:1.5px solid var(--line); padding:var(--sp-5) var(--sp-6);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; background:var(--white); transition:background-color var(--dur) var(--ease);
+  }
+  .action-panel:active{background:var(--gray-100);}
+  .action-panel .panel-text{display:flex; flex-direction:column; align-items:center; gap:var(--sp-1); text-align:center;}
+  .action-panel .label{font-size:20px; font-weight:700;}
+  .action-panel .desc{font-size:var(--text-sm); color:var(--gray-500);}
+  .action-panel .panel-chevron{position:absolute; top:50%; right:var(--sp-4); transform:translateY(-50%); color:var(--gray-300); font-size:20px; line-height:1;}
+  #menu .records-link{margin-top:var(--sp-6); display:flex; flex-direction:column; gap:var(--sp-1); text-align:center;}
+  @media (min-width:900px){ .panel-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));} }
+
+  /* ---------- staff ---------- */
+  #staff .content{padding:var(--sp-2) var(--sp-5) var(--sp-6); flex:1; max-width:640px; width:100%; margin:0 auto; text-align:center;}
+  #staff h1{font-size:var(--text-xl); font-weight:700; margin-bottom:var(--sp-1); letter-spacing:-0.01em;}
+  #staff .sub{font-size:var(--text-base); color:var(--gray-500); margin-bottom:var(--sp-5);}
+  .add-staff-form{margin-bottom:var(--sp-6); text-align:left;}
+  .add-staff-form .btn{margin-top:var(--sp-2);}
+  .staff-list-row{display:flex; justify-content:space-between; align-items:center; padding:var(--sp-3) 2px; border-top:1px solid var(--line-soft); text-align:left;}
+  .staff-list-row:last-child{border-bottom:1px solid var(--line-soft);}
+  .staff-name{font-size:var(--text-md); font-weight:600;}
+  .staff-actions{display:flex; gap:var(--sp-4);}
+  .staff-remove, .staff-change-pw{background:none; border:none; color:var(--gray-500); text-decoration:underline; font-size:var(--text-sm); cursor:pointer; padding:0;}
+  .chip-wrap{display:flex; flex-wrap:wrap; gap:var(--sp-2); justify-content:center;}
+
+  /* ---------- forms ---------- */
+  .step-indicator{font-size:var(--text-sm); font-weight:600; color:var(--gray-500); padding:0 var(--sp-5); max-width:640px; margin:0 auto var(--sp-1); width:100%; text-align:center;}
+  .form-wrap{flex:1; padding:var(--sp-1) var(--sp-5) var(--sp-7); max-width:640px; width:100%; margin:0 auto; text-align:center;}
+  .form-wrap h1{font-size:var(--text-xl); font-weight:700; margin-bottom:var(--sp-1); letter-spacing:-0.01em;}
+  .form-wrap .sub{font-size:var(--text-base); color:var(--gray-500); margin-bottom:var(--sp-6);}
+  .field{margin-bottom:var(--sp-5);}
+  .field label{display:block; font-size:var(--text-base); font-weight:500; margin-bottom:var(--sp-2); color:var(--gray-700); text-align:center;}
+  .field .req{color:var(--gray-300); font-weight:400;}
+  .field input[type=text], .field input[type=date], .field input[type=number], .field input[type=tel], .field input[type=password], .field select, .field textarea{
+    width:100%; font-family:inherit; font-size:var(--text-md); padding:var(--sp-3) 2px;
+    border:none; border-bottom:1.5px solid var(--gray-200); background:transparent; color:var(--ink); border-radius:0;
+    transition:border-color var(--dur) var(--ease); text-align:center;
+  }
+  .field textarea{border:1.5px solid var(--gray-200); padding:var(--sp-3); resize:vertical; min-height:70px;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--black);}
+  .field input:disabled, .field textarea:disabled{color:var(--gray-500); -webkit-text-fill-color:var(--gray-500); opacity:1; border-bottom-style:dotted;}
+  .imei-row{display:flex; gap:var(--sp-3); align-items:flex-end; margin-bottom:var(--sp-5);}
+  .imei-row .field{flex:1; margin-bottom:0;}
+  .imei-check-btn{white-space:nowrap; font-size:var(--text-sm); font-weight:600; border:1.5px solid var(--line); background:none; padding:var(--sp-3); cursor:pointer; margin-bottom:1.5px; transition:background-color var(--dur) var(--ease);}
+  .imei-check-btn:active{background:var(--gray-100);}
+  .split-row{display:flex; gap:var(--sp-3);}
+  .split-row .field{flex:1;}
+  .section-label{font-size:var(--text-sm); font-weight:600; color:var(--gray-500); margin:var(--sp-7) 0 var(--sp-4); text-align:center;}
+  .file-row{border:1.5px solid var(--gray-200); padding:var(--sp-4); display:flex; align-items:center; gap:var(--sp-4);}
+  .file-row input[type=file]{font-size:var(--text-sm); flex:1;}
+  #bIdPreview, #dIdPreview{display:none; width:56px; height:56px; object-fit:cover; border:1px solid var(--gray-200);}
+  .form-actions{margin-top:var(--sp-7);}
+  .form-actions .btn{margin-bottom:var(--sp-3);}
+
+  /* ---------- confirm ---------- */
+  #confirm{background:var(--black); color:var(--white); align-items:center; justify-content:center; text-align:center; padding:var(--sp-6);}
+  #confirm .check{font-size:44px; margin-bottom:var(--sp-4);}
+  #confirm h1{font-size:var(--text-xl); font-weight:700; letter-spacing:-0.01em;}
+  #confirm .sub{font-size:var(--text-base); color:#b5b5b5; margin-top:var(--sp-2); margin-bottom:var(--sp-7);}
+  #confirm .stack{width:min(360px,84vw);}
+  #confirm .hint{color:var(--gray-400); margin-top:-4px; margin-bottom:var(--sp-2);}
+
+  /* ---------- records ---------- */
+  #records .content{padding:var(--sp-1) var(--sp-5) var(--sp-7); flex:1; max-width:640px; width:100%; margin:0 auto; text-align:center;}
+  #records h1{font-size:var(--text-xl); font-weight:700; margin-bottom:var(--sp-4); letter-spacing:-0.01em;}
+  .filters{display:flex; gap:var(--sp-2); margin-bottom:var(--sp-5); justify-content:center;}
+  .chip{font-size:var(--text-sm); font-weight:600; padding:var(--sp-2) var(--sp-4); border:1.5px solid var(--line); background:none; cursor:pointer; transition:background-color var(--dur) var(--ease), color var(--dur) var(--ease);}
+  .chip.active{background:var(--black); color:var(--white);}
+  .export-btn{margin-bottom:var(--sp-5);}
+  .rec-row{border-top:1px solid var(--line-soft); padding:var(--sp-4) 2px; display:flex; align-items:center; gap:var(--sp-4); cursor:pointer; transition:background-color var(--dur) var(--ease); text-align:left;}
+  .rec-row:last-child{border-bottom:1px solid var(--line-soft);}
+  .rec-row:active{background:var(--gray-100);}
+  .rec-badge{font-size:var(--text-2xs); font-weight:800; letter-spacing:0.06em; border:1px solid var(--line); padding:3px 7px; flex-shrink:0;}
+  .rec-info{flex:1; min-width:0; text-align:left;}
+  .rec-info .name{font-size:var(--text-md); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rec-info .meta{font-size:var(--text-sm); color:var(--gray-500); margin-top:2px;}
+  .rec-chevron{color:var(--gray-300); font-size:18px;}
+  .empty-state{padding:60px var(--sp-3); text-align:center; color:var(--gray-500);}
+  .empty-state .big{font-size:var(--text-lg); font-weight:600; color:var(--ink); margin-bottom:var(--sp-2);}
+
+  /* ---------- detail ---------- */
+  #detail .content{padding:var(--sp-1) var(--sp-5) var(--sp-7); flex:1; max-width:640px; width:100%; margin:0 auto; text-align:center;}
+  #detail h1{font-size:22px; font-weight:700; letter-spacing:-0.01em;}
+  #detail .sub{font-size:var(--text-sm); color:var(--gray-500); margin-top:var(--sp-1); margin-bottom:var(--sp-6);}
+  .kv-row{display:flex; justify-content:space-between; gap:var(--sp-4); padding:var(--sp-3) 0; border-top:1px solid var(--line-soft); text-align:left;}
+  .kv-row:last-of-type{border-bottom:1px solid var(--line-soft);}
+  .kv-row .k{font-size:var(--text-base); color:var(--gray-500); flex-shrink:0;}
+  .kv-row .v{font-size:var(--text-base); font-weight:600; text-align:right;}
+  #dIdPreview{display:block; width:100%; height:auto; max-height:280px; object-fit:contain; margin:var(--sp-5) 0; border:1px solid var(--gray-200);}
+  #detail .form-actions{margin-top:var(--sp-6);}
+
+  /* ---------- repair tracker ---------- */
+  .status-badge{display:inline-block; font-size:var(--text-2xs); font-weight:800; letter-spacing:0.05em; border:1px solid var(--line); padding:3px 8px; flex-shrink:0;}
+  .signed-in-as{font-size:var(--text-sm); color:var(--gray-500); margin-bottom:var(--sp-5);}
+  .error-text{font-size:var(--text-sm); font-weight:600; color:var(--ink); margin-top:calc(-1 * var(--sp-2)); margin-bottom:var(--sp-4); display:none;}
+  .error-text.show{display:block;}
+  .lock-note{font-size:var(--text-2xs); color:var(--gray-400); letter-spacing:0.04em;}
+  /* ---------- trade-ins ---------- */
+  #tradeInbox .content{padding:var(--sp-1) var(--sp-5) var(--sp-7); flex:1; max-width:640px; width:100%; margin:0 auto; text-align:center;}
+  #tradeInbox h1{font-size:var(--text-xl); font-weight:700; margin-bottom:var(--sp-1); letter-spacing:-0.01em;}
+  .tile-ic{display:flex; justify-content:center; margin-bottom:var(--sp-3);}
+  .ic{width:20px; height:20px;}
+  .ic.big-ic{width:40px; height:40px;}
+  .rec-ill{flex-shrink:0; width:38px; display:flex; justify-content:center;}
+  .rec-ill svg{height:50px; width:auto; display:block;}
+  .trade-banner{display:flex; align-items:center; justify-content:center; gap:var(--sp-3); text-align:left; margin:var(--sp-3) auto var(--sp-4); width:calc(100% - var(--sp-5)*2); max-width:592px; padding:var(--sp-3) var(--sp-4); border:1.5px solid var(--line); background:var(--white);}
+  .trade-banner[hidden]{display:none;}
+  .trade-banner .tb-ill svg{height:52px; width:auto; display:block;}
+  .trade-banner .tb-title{font-weight:700; font-size:var(--text-base);}
+  .trade-banner .tb-sub{font-size:var(--text-sm); color:var(--gray-500);}
+  #repairBookings .content{padding:var(--sp-1) var(--sp-5) var(--sp-7); flex:1; max-width:640px; width:100%; margin:0 auto; text-align:center;}
+  #repairBookings h1{font-size:var(--text-xl); font-weight:700; margin-bottom:var(--sp-1); letter-spacing:-0.01em;}
+  .embedded #menu .topbar .back{visibility:hidden;}
+  .embedded .topbar .brand-mini{visibility:hidden;}
+</style>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="wordmark"><span class="nano">NANO</span><br><span class="tech">TECH</span></div>
+    <div class="wordmark-rule"></div>
+    <div class="tagline">Device intake &amp; sales log</div>
+    <button class="btn btn-light begin-btn" onclick="showScreen('menu')">Begin</button>
+    <div class="foot-note">Records stay on this iPad until you export or share them.</div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <button class="side-link" onclick="openRecords()">Records</button>
+    </div>
+    <div class="content">
+      <h1>What are you logging?</h1>
+      <div class="panel-grid">
+        <div class="action-panel" onclick="startForm('buy')">
+          <div class="panel-text">
+            <span class="label">Buying a device</span>
+            <span class="desc">Log a device purchased from a customer</span>
+          </div>
+          <span class="panel-chevron">›</span>
+        </div>
+        <div class="action-panel" onclick="startForm('sell')">
+          <div class="panel-text">
+            <span class="label">Selling a device</span>
+            <span class="desc">Log a device sold to a customer</span>
+          </div>
+          <span class="panel-chevron">›</span>
+        </div>
+        <div class="action-panel" onclick="openTradeSignIn()">
+          <div class="panel-text">
+            <span class="label">Trade-ins</span>
+            <span class="desc">Staff only — offers accepted on the website</span>
+          </div>
+          <span class="panel-chevron">›</span>
+        </div>
+        <div class="action-panel" onclick="openRepairSignIn()">
+          <div class="panel-text">
+            <span class="label">Repair tracker</span>
+            <span class="desc">Staff only — website bookings, parts, cost &amp; status</span>
+          </div>
+          <span class="panel-chevron">›</span>
+        </div>
+      </div>
+      <div class="records-link">
+        <button class="btn-ghost" onclick="openRecords()">View saved records</button>
+        <button class="btn-ghost" onclick="openStaffScreen()">Manage staff</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUY STEP 1: DEVICE INFO -->
+  <section id="buyStep1" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <button class="side-link" onclick="openRecords()">Records</button>
+    </div>
+    <div class="step-indicator">Step 1 of 3 · Device info</div>
+    <div class="trade-banner" hidden><span class="tb-ill"></span><div><div class="tb-title"></div><div class="tb-sub"></div></div></div>
+    <form id="buyStep1Form" class="form-wrap" novalidate>
+      <h1>Device info</h1>
+      <div class="sub">What you're buying</div>
+
+      <div class="field">
+        <label for="bBrand">Device brand <span class="req">*</span></label>
+        <select id="bBrand" required>
+          <option value="" disabled selected>Select brand</option>
+          <option>Apple</option><option>Samsung</option><option>Google</option>
+          <option>OnePlus</option><option>Huawei</option><option>Xiaomi</option><option>Sony</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field" id="bModelWrap" style="display:none">
+        <label for="bModelSel">Model <span class="req">*</span></label>
+        <select id="bModelSel"></select>
+      </div>
+      <div class="field" id="bDeviceOtherWrap" style="display:none">
+        <label for="bDeviceOtherText">Device name / model <span class="req">*</span></label>
+        <input type="text" id="bDeviceOtherText" placeholder="Type the device name / model">
+      </div>
+      <input type="hidden" id="bDevice">
+      <div class="hint" id="bSpecLine" hidden style="margin:-12px 0 20px"></div>
+
+      <div class="field">
+        <label for="bCapacitySel">Capacity</label>
+        <select id="bCapacitySel">
+          <option value="">Not specified</option>
+          <option>16GB</option><option>32GB</option><option>64GB</option><option>128GB</option>
+          <option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field" id="bCapacityOtherWrap" style="display:none">
+        <label for="bCapacityOtherText">Enter capacity</label>
+        <input type="text" id="bCapacityOtherText" placeholder="e.g. 500GB">
+      </div>
+      <input type="hidden" id="bCapacity">
+
+      <div class="field">
+        <label for="bCondition">Condition of device</label>
+        <select id="bCondition">
+          <option>New</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bColourSel">Colour</label>
+        <select id="bColourSel">
+          <option value="">Not specified</option>
+          <option>Black</option><option>White</option><option>Silver</option><option>Space Grey</option>
+          <option>Gold</option><option>Blue</option><option>Green</option><option>Red</option>
+          <option>Purple</option><option>Pink</option><option>Yellow</option><option>Graphite</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field" id="bColourOtherWrap" style="display:none">
+        <label for="bColourOtherText">Enter colour</label>
+        <input type="text" id="bColourOtherText" placeholder="e.g. Midnight Teal">
+      </div>
+      <input type="hidden" id="bColour">
+
+      <div class="field">
+        <label>Faults</label>
+        <div class="chip-wrap" id="bFaultChips">
+          <button type="button" class="chip active" data-value="None">None</button>
+          <button type="button" class="chip" data-value="Cracked screen">Cracked screen</button>
+          <button type="button" class="chip" data-value="Screen unresponsive">Screen unresponsive</button>
+          <button type="button" class="chip" data-value="Battery issue">Battery issue</button>
+          <button type="button" class="chip" data-value="Camera fault">Camera fault</button>
+          <button type="button" class="chip" data-value="Speaker/mic issue">Speaker/mic issue</button>
+          <button type="button" class="chip" data-value="Charging port issue">Charging port issue</button>
+          <button type="button" class="chip" data-value="Button fault">Button fault</button>
+          <button type="button" class="chip" data-value="Water damage">Water damage</button>
+          <button type="button" class="chip" data-value="Software issue">Software issue</button>
+          <button type="button" class="chip" data-value="Back glass">Back glass</button>
+          <button type="button" class="chip" data-value="Keyboard fault">Keyboard fault</button>
+          <button type="button" class="chip" data-value="Trackpad fault">Trackpad fault</button>
+          <button type="button" class="chip" data-value="Other">Other</button>
+        </div>
+      </div>
+      <div class="field" id="bFaultsOtherWrap" style="display:none">
+        <label for="bFaultsOtherText">Describe the fault</label>
+        <input type="text" id="bFaultsOtherText" placeholder="Brief description">
+      </div>
+      <input type="hidden" id="bFaults" value="None">
+
+      <div class="imei-row">
+        <div class="field">
+          <label for="bImei">IMEI / serial number <span class="req">*</span></label>
+          <input type="text" id="bImei" inputmode="numeric" placeholder="15-digit IMEI or serial" required>
+        </div>
+        <button type="button" class="imei-check-btn" onclick="window.open('https://imeicheck.com/dashboard/user','_blank')">Check IMEI ↗</button>
+      </div>
+      <div class="field">
+        <label for="bImeiCheck">IMEI check result</label>
+        <select id="bImeiCheck">
+          <option>Not checked</option>
+          <option>Clear</option>
+          <option>Blacklisted</option>
+          <option>Pending</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bDate">Date of buying <span class="req">*</span></label>
+        <input type="date" id="bDate" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark">Next</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- BUY STEP 2: BUYER & SELLER INFO -->
+  <section id="buyStep2" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <button class="side-link" onclick="openRecords()">Records</button>
+    </div>
+    <div class="step-indicator">Step 2 of 3 · Buyer &amp; seller info</div>
+    <div class="trade-banner" hidden><span class="tb-ill"></span><div><div class="tb-title"></div><div class="tb-sub"></div></div></div>
+    <form id="buyStep2Form" class="form-wrap" novalidate>
+      <h1>Buyer &amp; seller info</h1>
+      <div class="sub">Who's involved in this purchase</div>
+
+      <div class="field">
+        <label for="bStaff">Person buying it (staff member) <span class="req">*</span></label>
+        <select id="bStaff" required>
+          <option value="" disabled selected>Select staff member</option>
+        </select>
+        <button type="button" class="btn-ghost" onclick="openStaffScreen()">Manage staff</button>
+      </div>
+      <div class="field">
+        <label for="bSellerName">Seller's name <span class="req">*</span></label>
+        <input type="text" id="bSellerName" placeholder="Customer's full name" required>
+      </div>
+      <div class="field">
+        <label for="bSellerContact">Seller's contact details</label>
+        <input type="text" id="bSellerContact" placeholder="Phone number or email">
+      </div>
+
+      <div class="section-label">Payment details</div>
+      <div class="field">
+        <label for="bAccountName">Account holder name <span class="req">*</span></label>
+        <input type="text" id="bAccountName" placeholder="Name on the bank account" required>
+      </div>
+      <div class="split-row">
+        <div class="field">
+          <label for="bSortCode">Sort code <span class="req">*</span></label>
+          <input type="text" id="bSortCode" inputmode="numeric" placeholder="00-00-00" maxlength="8" required>
+        </div>
+        <div class="field">
+          <label for="bAccountNumber">Account number <span class="req">*</span></label>
+          <input type="text" id="bAccountNumber" inputmode="numeric" placeholder="12345678" maxlength="8" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bPrice">Price agreed (£)</label>
+        <input type="number" id="bPrice" inputmode="decimal" step="0.01" placeholder="Optional">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark">Next</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- BUY STEP 3: DOCUMENT UPLOADS -->
+  <section id="buyStep3" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <button class="side-link" onclick="openRecords()">Records</button>
+    </div>
+    <div class="step-indicator">Step 3 of 3 · Document uploads</div>
+    <div class="trade-banner" hidden><span class="tb-ill"></span><div><div class="tb-title"></div><div class="tb-sub"></div></div></div>
+    <form id="buyStep3Form" class="form-wrap" novalidate>
+      <h1>Document uploads</h1>
+      <div class="sub">Proof of ID for this seller</div>
+
+      <div class="field">
+        <label for="bIdFile">ID upload</label>
+        <div class="file-row">
+          <input type="file" id="bIdFile" accept="image/*" capture="environment" onchange="handlePhoto(event,'buy')">
+          <img id="bIdPreview">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark">Save record</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- SELL FORM -->
+  <section id="sell" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <button class="side-link" onclick="openRecords()">Records</button>
+    </div>
+    <form id="sellForm" class="form-wrap" novalidate>
+      <h1>Selling a device</h1>
+      <div class="sub">Details of the buyer and the device sold</div>
+
+      <div class="field">
+        <label for="sBuyerName">Buyer's name <span class="req">*</span></label>
+        <input type="text" id="sBuyerName" placeholder="Customer's full name" required>
+      </div>
+      <div class="field">
+        <label for="sBuyerContact">Buyer's contact details</label>
+        <input type="text" id="sBuyerContact" placeholder="Phone number or email">
+      </div>
+      <div class="field">
+        <label for="sStaff">Sold by (staff member) <span class="req">*</span></label>
+        <select id="sStaff" required>
+          <option value="" disabled selected>Select staff member</option>
+        </select>
+        <button type="button" class="btn-ghost" onclick="openStaffScreen()">Manage staff</button>
+      </div>
+      <div class="field">
+        <label for="sBrand">Device brand <span class="req">*</span></label>
+        <select id="sBrand" required>
+          <option value="" disabled selected>Select brand</option>
+          <option>Apple</option><option>Samsung</option><option>Google</option>
+          <option>OnePlus</option><option>Huawei</option><option>Xiaomi</option><option>Sony</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field" id="sModelWrap" style="display:none">
+        <label for="sModelSel">Model <span class="req">*</span></label>
+        <select id="sModelSel"></select>
+      </div>
+      <div class="field" id="sDeviceOtherWrap" style="display:none">
+        <label for="sDeviceOtherText">Phone model <span class="req">*</span></label>
+        <input type="text" id="sDeviceOtherText" placeholder="Type the device name / model">
+      </div>
+      <input type="hidden" id="sModel">
+      <div class="imei-row">
+        <div class="field">
+          <label for="sImei">IMEI <span class="req">*</span></label>
+          <input type="text" id="sImei" inputmode="numeric" placeholder="15-digit IMEI" required>
+        </div>
+        <button type="button" class="imei-check-btn" onclick="window.open('https://imeicheck.com/dashboard/user','_blank')">Check IMEI ↗</button>
+      </div>
+      <div class="field">
+        <label for="sGrade">Grade</label>
+        <select id="sGrade">
+          <option>New</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sPrice">Price sold <span class="req">*</span></label>
+        <input type="number" id="sPrice" inputmode="decimal" step="0.01" placeholder="£" required>
+      </div>
+      <div class="field">
+        <label for="sDate">Date of sale <span class="req">*</span></label>
+        <input type="date" id="sDate" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark">Save record</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- CONFIRM -->
+  <section id="confirm" class="screen">
+    <div class="check">✓</div>
+    <h1 id="confirmTitle">Saved</h1>
+    <div class="sub" id="confirmSub"></div>
+    <div class="stack">
+      <div class="hint" id="confirmNote" hidden></div>
+      <button class="btn btn-light" onclick="shareCurrentRecord()">Save &amp; share record</button>
+      <div class="hint">Opens the share sheet — choose Save to Files (iCloud Drive) or Drive.</div>
+      <button class="btn btn-outline-light" id="confirmPhotoBtn" style="display:none" onclick="shareCurrentPhoto()">Save ID photo</button>
+      <button class="btn btn-outline-light" id="confirmTradeBtn" style="display:none" onclick="backToTradeInbox()">Back to trade-ins</button>
+      <button class="btn btn-outline-light" onclick="newEntrySameType()">New entry</button>
+      <button class="btn-ghost" style="color:#fff" onclick="backToMenuFromConfirm()">Back to menu</button>
+    </div>
+  </section>
+
+  <!-- RECORDS -->
+  <section id="records" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span style="width:60px"></span>
+    </div>
+    <div class="content">
+      <h1>Saved records</h1>
+      <div class="filters">
+        <button class="chip active" data-filter="all" onclick="setFilter('all')">All</button>
+        <button class="chip" data-filter="buy" onclick="setFilter('buy')">Purchases</button>
+        <button class="chip" data-filter="sell" onclick="setFilter('sell')">Sales</button>
+      </div>
+      <button class="btn btn-outline-dark export-btn" onclick="exportAllCSV()">Export all as CSV</button>
+      <div id="recList"></div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="detail" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span style="width:60px"></span>
+    </div>
+    <div class="content" id="detailContent"></div>
+  </section>
+
+  <!-- STAFF -->
+  <section id="staff" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span style="width:60px"></span>
+    </div>
+    <div class="content">
+      <h1>Manage staff</h1>
+      <div class="sub">Each staff member gets their own password, used to sign in to the repair tracker</div>
+      <div class="add-staff-form">
+        <div class="field">
+          <label for="newStaffName">Staff member's name</label>
+          <input type="text" id="newStaffName" placeholder="Full name">
+        </div>
+        <div class="field">
+          <label for="newStaffPassword">Password</label>
+          <input type="password" id="newStaffPassword" placeholder="Choose a password">
+        </div>
+        <button type="button" class="btn btn-dark" onclick="submitNewStaff()">Add staff member</button>
+      </div>
+      <div id="staffList"></div>
+    </div>
+  </section>
+
+  <!-- TRADE-IN SIGN IN -->
+  <section id="tradeSignIn" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span></span>
+    </div>
+    <form id="tradeSignInForm" class="form-wrap" novalidate>
+      <div class="tile-ic" id="tsIcon"></div>
+      <h1>Website trade-ins</h1>
+      <div class="sub">Staff sign-in required — offers customers have accepted on the website</div>
+      <div class="field">
+        <label for="tsUrl">Trade-in website address <span class="req">*</span></label>
+        <input type="text" id="tsUrl" inputmode="url" autocapitalize="none" autocorrect="off" placeholder="your-site.netlify.app" required>
+      </div>
+      <div class="field">
+        <label for="tsPassword">Staff password <span class="req">*</span></label>
+        <input type="password" id="tsPassword" placeholder="Same one as the website's #staff page" required>
+      </div>
+      <div class="error-text" id="tsError"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark" id="tsSubmit">Sign in</button>
+      </div>
+      <p class="lock-note">The password is checked by the website itself, and the list is only loaded after you sign in.</p>
+    </form>
+  </section>
+
+  <!-- TRADE-IN INBOX -->
+  <section id="tradeInbox" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span></span>
+    </div>
+    <div class="content">
+      <div class="tile-ic" id="tiIcon"></div>
+      <h1>Website trade-ins</h1>
+      <div class="signed-in-as" id="tradeConnected"></div>
+      <div class="filters">
+        <button class="chip active" data-tfilter="accept" onclick="setTradeFilter('accept')">Accepted</button>
+        <button class="chip" data-tfilter="open" onclick="setTradeFilter('open')">All open</button>
+        <button class="chip" data-tfilter="done" onclick="setTradeFilter('done')">Done</button>
+      </div>
+      <button class="btn btn-outline-dark export-btn" onclick="refreshTrades()">Refresh</button>
+      <div id="tradeList"></div>
+    </div>
+  </section>
+
+  <!-- REPAIR SIGN IN -->
+  <section id="repairSignIn" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span></span>
+    </div>
+    <form id="repairSignInForm" class="form-wrap" novalidate>
+      <h1>Repair tracker</h1>
+      <div class="sub">Staff sign-in required — this area isn't for customers</div>
+      <div class="field">
+        <label for="rsStaff">Staff member <span class="req">*</span></label>
+        <select id="rsStaff" required>
+          <option value="" disabled selected>Select staff member</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rsPassword">Password <span class="req">*</span></label>
+        <input type="password" id="rsPassword" placeholder="Your password" required>
+      </div>
+      <div class="error-text" id="rsError">Incorrect password — try again.</div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark">Sign in</button>
+      </div>
+      <p class="lock-note">Locked with a staff password to keep it out of customer view. Not encrypted security — just keeps casual browsing out.</p>
+    </form>
+  </section>
+
+  <!-- REPAIR TRACKER LIST -->
+  <section id="repairTracker" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span></span>
+    </div>
+    <div class="content">
+      <h1>Repair tracker</h1>
+      <div class="signed-in-as" id="repairSignedInAs"></div>
+      <button class="btn btn-outline-dark export-btn" onclick="openRepairForm()">Log a new repair</button>
+      <button class="btn btn-outline-dark export-btn" id="bookingsBtn" style="display:none" onclick="openRepairBookings()">Website repair bookings</button>
+      <div class="signed-in-as" id="repairNote" hidden></div>
+      <div id="repairList"></div>
+    </div>
+  </section>
+
+  <!-- WEBSITE REPAIR BOOKINGS -->
+  <section id="repairBookings" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span></span>
+    </div>
+    <div class="content">
+      <h1>Website repair bookings</h1>
+      <div class="signed-in-as">Customers who booked a repair on the website</div>
+      <div class="filters">
+        <button class="chip active" data-bfilter="new" onclick="setBookingFilter('new')">New</button>
+        <button class="chip" data-bfilter="done" onclick="setBookingFilter('done')">Done</button>
+      </div>
+      <button class="btn btn-outline-dark export-btn" onclick="refreshBookings()">Refresh</button>
+      <div id="bookingList"></div>
+    </div>
+  </section>
+
+  <!-- REPAIR FORM (create + edit) -->
+  <section id="repairForm" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goBack()">‹ Back</button>
+      <span class="brand-mini">NANO TECH</span>
+      <span></span>
+    </div>
+    <form id="repairEntryForm" class="form-wrap" novalidate>
+      <h1 id="repairFormTitle">Log a repair</h1>
+      <div class="sub">Logged by <span id="repairFormStaff"></span></div>
+
+      <div class="field">
+        <label for="rBrand">Device brand <span class="req">*</span></label>
+        <select id="rBrand" required>
+          <option value="" disabled selected>Select brand</option>
+          <option>Apple</option><option>Samsung</option><option>Google</option>
+          <option>OnePlus</option><option>Huawei</option><option>Xiaomi</option><option>Sony</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field" id="rModelWrap" style="display:none">
+        <label for="rModelSel">Model <span class="req">*</span></label>
+        <select id="rModelSel"></select>
+      </div>
+      <div class="field" id="rDeviceOtherWrap" style="display:none">
+        <label for="rDeviceOtherText">Device name / model <span class="req">*</span></label>
+        <input type="text" id="rDeviceOtherText" placeholder="Type the device name / model">
+      </div>
+      <input type="hidden" id="rDevice">
+      <div class="field" id="rDeviceReadonlyWrap" style="display:none">
+        <label for="rDeviceReadonly">Device</label>
+        <input type="text" id="rDeviceReadonly" disabled>
+      </div>
+
+      <div class="field">
+        <label for="rCustomerName">Customer name <span class="req">*</span></label>
+        <input type="text" id="rCustomerName" placeholder="Customer's full name" required>
+      </div>
+      <div class="field">
+        <label for="rCustomerContact">Customer contact</label>
+        <input type="text" id="rCustomerContact" placeholder="Phone number or email">
+      </div>
+      <div class="field">
+        <label for="rDateReceived">Date received <span class="req">*</span></label>
+        <input type="date" id="rDateReceived" required>
+      </div>
+      <div class="field">
+        <label for="rIssue">Issue to fix <span class="req">*</span></label>
+        <textarea id="rIssue" placeholder="e.g. Cracked screen, battery replacement" required></textarea>
+      </div>
+
+      <div class="section-label">Where it's being repaired</div>
+      <div class="field">
+        <div class="chip-wrap" id="rLocationChips">
+          <button type="button" class="chip active" data-value="In-house">In-house</button>
+          <button type="button" class="chip" data-value="Outsourced">Outsourced</button>
+        </div>
+      </div>
+      <div class="field" id="rGivenToWrap" style="display:none">
+        <label for="rGivenTo">Given to <span class="req">*</span></label>
+        <input type="text" id="rGivenTo" placeholder="Name of the outside repairer">
+      </div>
+      <div class="field" id="rDueByWrap" style="display:none">
+        <label for="rDueBy">Due by</label>
+        <input type="date" id="rDueBy">
+      </div>
+      <input type="hidden" id="rLocation" value="In-house">
+
+      <div class="section-label">Parts</div>
+      <div class="field">
+        <div class="chip-wrap" id="rPartsChips">
+          <button type="button" class="chip" data-value="Yes">Parts ordered</button>
+          <button type="button" class="chip active" data-value="No">Not ordered yet</button>
+        </div>
+      </div>
+      <div class="field" id="rOrderedFromWrap" style="display:none">
+        <label for="rOrderedFrom">Ordered from</label>
+        <input type="text" id="rOrderedFrom" placeholder="Supplier name">
+      </div>
+      <div class="field" id="rPartsCostWrap" style="display:none">
+        <label for="rPartsCost">Parts cost</label>
+        <input type="number" id="rPartsCost" inputmode="decimal" step="0.01" placeholder="£">
+      </div>
+      <input type="hidden" id="rPartsOrdered" value="No">
+
+      <div class="section-label">Status</div>
+      <div class="field">
+        <select id="rStatus">
+          <option>Awaiting parts</option>
+          <option selected>In progress</option>
+          <option>Ready for collection</option>
+          <option>Completed</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rNotes">Notes</label>
+        <textarea id="rNotes" placeholder="Optional"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark" id="repairSubmitBtn">Save repair</button>
+        <button type="button" class="btn-ghost" id="repairDeleteBtn" style="display:none" onclick="deleteRepairEntry()">Delete repair</button>
+      </div>
+    </form>
+  </section>
+
+</div>
+
+<script>
+/* ---------------- navigation ---------------- */
+let screenStack = ['home'];
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  screenStack.push(id);
+  window.scrollTo(0,0);
+}
+function returnToScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = screenStack.lastIndexOf(id);
+  if(idx !== -1){
+    screenStack.length = idx + 1;
+  } else {
+    screenStack[screenStack.length-1] = id;
+  }
+  window.scrollTo(0,0);
+}
+function goBack(){
+  if(screenStack.length>1){
+    screenStack.pop();
+    const prev = screenStack[screenStack.length-1];
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(prev).classList.add('active');
+    window.scrollTo(0,0);
+  }
+}
+function openRecords(){ renderRecords(); showScreen('records'); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function resetBuyForms(){
+  document.getElementById('buyStep1Form').reset();
+  document.getElementById('buyStep2Form').reset();
+  document.getElementById('buyStep3Form').reset();
+  resetBuyDevice(); resetCapacity(); resetColour(); resetFaults();
+  restoreBuyOptions(); document.getElementById('bSpecLine').hidden = true; document.getElementById('bSpecLine').textContent = '';
+  clearPhoto('buy');
+  document.getElementById('bDate').value = todayStr();
+  populateStaffSelect('bStaff');
+  activeTrade = null; updateTradeBanners();
+}
+function startForm(type){
+  if(type==='buy'){
+    resetBuyForms();
+    showScreen('buyStep1');
+  } else {
+    document.getElementById('sellForm').reset();
+    resetSellDevice();
+    document.getElementById('sDate').value = todayStr();
+    populateStaffSelect('sStaff');
+    showScreen('sell');
+  }
+}
+
+/* ---------------- IndexedDB ---------------- */
+const DB_NAME='nanotech_log', STORE='records';
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE,{keyPath:'id'});
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function dbAdd(record){
+  const db = await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE,'readwrite');
+    tx.objectStore(STORE).put(record);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function dbGetAll(){
+  const db = await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE,'readonly');
+    const req = tx.objectStore(STORE).getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function dbDelete(id){
+  const db = await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(STORE,'readwrite');
+    tx.objectStore(STORE).delete(id);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* ---------------- photo handling ---------------- */
+let buyPhotoDataURL = null;
+function resizeImageFile(file, maxDim, quality){
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if(w >= h && w > maxDim){ h = Math.round(h*maxDim/w); w = maxDim; }
+        else if(h > w && h > maxDim){ w = Math.round(w*maxDim/h); h = maxDim; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+async function handlePhoto(evt, which){
+  const file = evt.target.files[0];
+  if(!file) return;
+  try{
+    const dataURL = await resizeImageFile(file, 1280, 0.72);
+    if(which==='buy'){
+      buyPhotoDataURL = dataURL;
+      const prev = document.getElementById('bIdPreview');
+      prev.src = dataURL; prev.style.display = 'block';
+    }
+  }catch(e){ console.error(e); alert('Could not read that photo. Please try again.'); }
+}
+function clearPhoto(which){
+  if(which==='buy'){
+    buyPhotoDataURL = null;
+    const prev = document.getElementById('bIdPreview');
+    prev.style.display='none'; prev.src='';
+  }
+}
+function dataURLtoBlob(dataURL){
+  const [meta,b64] = dataURL.split(',');
+  const mime = meta.match(/:(.*?);/)[1];
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+
+/* ---------------- share / download ---------------- */
+async function shareOrDownload(blob, filename, mime){
+  try{
+    const file = new File([blob], filename, {type:mime});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:filename});
+      return;
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError') return;
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+function csvEsc(v){
+  if(v===undefined || v===null) v='';
+  v = String(v).replace(/"/g,'""');
+  return '"'+v+'"';
+}
+
+/* ---------------- option pickers ---------------- */
+const DEVICE_CATALOG = {
+  Apple: ["iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17", "iPhone Air", "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16", "iPhone 16e", "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15", "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14", "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "iPhone 13 mini", "iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12", "iPhone 12 mini", "iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11", "iPhone XS Max", "iPhone XS", "iPhone XR", "iPhone X", "iPad Pro 11in M4", "iPad Air 11in M2", "iPad 10th gen", "iPad mini 6", "Apple Watch Ultra 2", "Apple Watch Series 10", "Apple Watch Series 9", "Apple Watch SE 2", "MacBook Air 13in M3", "MacBook Air 13in M2", "MacBook Air 13in M1", "MacBook Pro 14in M3", "MacBook Pro 16in M3 Pro", "iPhone SE", "iPad", "iPad Air", "iPad Pro", "iPad mini", "MacBook Air", "MacBook Pro", "Apple Watch"],
+  Samsung: ["Galaxy S26", "Galaxy S25 Ultra", "Galaxy S25", "Galaxy S24 Ultra", "Galaxy S24", "Galaxy Z Flip5", "Galaxy A54", "Galaxy Tab S9 Ultra", "Galaxy Tab S9", "Galaxy Tab S9 FE", "Galaxy Watch Ultra", "Galaxy Watch7", "Galaxy Watch6", "Galaxy Book4 Pro", "Galaxy Book3", "Galaxy S23", "Galaxy S22", "Galaxy S21", "Galaxy Note 20", "Galaxy A34", "Galaxy A15", "Galaxy Z Fold", "Galaxy Z Flip"],
+  Google: ["Pixel 10 Pro", "Pixel 10", "Pixel 9 Pro", "Pixel 9", "Pixel 8 Pro", "Pixel 8", "Pixel Tablet", "Pixel Watch 3", "Pixel Watch 2", "Pixel 7 Pro", "Pixel 7", "Pixel 6 Pro", "Pixel 6", "Pixel Fold"],
+  OnePlus: ["OnePlus 12", "OnePlus 11", "OnePlus 10", "OnePlus 9", "OnePlus Nord"],
+  Huawei: ["P60", "P50", "P40", "Mate 50", "Mate 40"],
+  Xiaomi: ["Xiaomi 15 Ultra", "Xiaomi 15", "Xiaomi 14 Ultra", "Xiaomi 14", "Poco F6", "Redmi Note 13 Pro", "Xiaomi Pad 6", "Redmi Pad Pro", "Xiaomi Watch S3", "Xiaomi Watch 2 Pro", "Xiaomi Book Pro 14", "Xiaomi Book Air 13", "Mi 13", "Mi 11", "Redmi Note 12", "Poco X5", "Redmi Note 13"],
+  Sony: ["Xperia 1", "Xperia 5", "Xperia 10"],
+};
+
+function initDeviceCascade(brandId, modelWrapId, modelId, otherWrapId, otherId, hiddenId){
+  const brandEl = document.getElementById(brandId), modelWrap = document.getElementById(modelWrapId);
+  const modelEl = document.getElementById(modelId), otherWrap = document.getElementById(otherWrapId);
+  const otherEl = document.getElementById(otherId), hiddenEl = document.getElementById(hiddenId);
+
+  function recompute(){
+    if(brandEl.value === 'Other') hiddenEl.value = otherEl.value.trim();
+    else if(brandEl.value && modelEl.value === '__other__') hiddenEl.value = otherEl.value.trim() ? brandEl.value+' - '+otherEl.value.trim() : '';
+    else if(brandEl.value && modelEl.value) hiddenEl.value = brandEl.value+' '+modelEl.value;
+    else hiddenEl.value = '';
+  }
+  brandEl.addEventListener('change', () => {
+    const brand = brandEl.value;
+    if(brand === 'Other'){
+      modelWrap.style.display='none'; modelEl.required=false;
+      otherWrap.style.display='block'; otherEl.required=true;
+    } else if(brand){
+      const models = DEVICE_CATALOG[brand] || [];
+      modelEl.innerHTML = '<option value="" disabled selected>Select model</option>'
+        + models.map(m=>'<option>'+m+'</option>').join('')
+        + '<option value="__other__">Other '+brand+' device</option>';
+      modelWrap.style.display='block'; modelEl.required=true;
+      otherWrap.style.display='none'; otherEl.required=false; otherEl.value='';
+    } else {
+      modelWrap.style.display='none'; otherWrap.style.display='none';
+    }
+    recompute();
+    document.dispatchEvent(new CustomEvent('nt-model', {detail:{brand:brandEl.value, model:'', hiddenId}}));
+  });
+  modelEl.addEventListener('change', () => {
+    if(modelEl.value === '__other__'){ otherWrap.style.display='block'; otherEl.required=true; }
+    else { otherWrap.style.display='none'; otherEl.required=false; otherEl.value=''; }
+    recompute();
+    document.dispatchEvent(new CustomEvent('nt-model', {detail:{brand:brandEl.value, model:modelEl.value, hiddenId}}));
+  });
+  otherEl.addEventListener('input', recompute);
+  function reset(){
+    brandEl.value=''; modelEl.innerHTML=''; modelWrap.style.display='none'; modelEl.required=false;
+    otherWrap.style.display='none'; otherEl.required=false; otherEl.value=''; hiddenEl.value='';
+  }
+  reset.set = function(brand, model, otherText){
+    brandEl.value = brand; brandEl.dispatchEvent(new Event('change'));
+    if(brand === 'Other'){ otherEl.value = otherText || model || ''; otherEl.dispatchEvent(new Event('input')); return; }
+    if(!model) return;
+    const has = Array.from(modelEl.options).some(o=>o.value===model);
+    modelEl.value = has ? model : '__other__'; modelEl.dispatchEvent(new Event('change'));
+    if(!has){ otherEl.value = model; otherEl.dispatchEvent(new Event('input')); }
+  };
+  return reset;
+}
+
+function initSimpleOther(selectId, otherWrapId, otherId, hiddenId){
+  const selectEl = document.getElementById(selectId), otherWrap = document.getElementById(otherWrapId);
+  const otherEl = document.getElementById(otherId), hiddenEl = document.getElementById(hiddenId);
+  function recompute(){ hiddenEl.value = selectEl.value === 'Other' ? otherEl.value.trim() : selectEl.value; }
+  selectEl.addEventListener('change', () => {
+    otherWrap.style.display = selectEl.value === 'Other' ? 'block' : 'none';
+    if(selectEl.value !== 'Other') otherEl.value = '';
+    recompute();
+  });
+  otherEl.addEventListener('input', recompute);
+  function reset(){ selectEl.value=''; otherWrap.style.display='none'; otherEl.value=''; hiddenEl.value=''; }
+  reset.set = function(value){
+    if(!value){ reset(); return; }
+    const known = value !== 'Other' && Array.from(selectEl.options).some(o=>o.value===value);
+    selectEl.value = known ? value : 'Other'; selectEl.dispatchEvent(new Event('change'));
+    if(!known && value !== 'Other'){ otherEl.value = value; otherEl.dispatchEvent(new Event('input')); }
+  };
+  return reset;
+}
+
+function initFaultChips(containerId, otherWrapId, otherId, hiddenId){
+  const container = document.getElementById(containerId), otherWrap = document.getElementById(otherWrapId);
+  const otherEl = document.getElementById(otherId), hiddenEl = document.getElementById(hiddenId);
+  const chips = Array.from(container.querySelectorAll('.chip'));
+  function recompute(){
+    const active = chips.filter(c=>c.classList.contains('active')).map(c=>c.dataset.value);
+    if(active.length===0 || (active.length===1 && active[0]==='None')){ hiddenEl.value='None'; return; }
+    const labels = active.filter(v=>v!=='None' && v!=='Other');
+    if(active.includes('Other')) labels.push(otherEl.value.trim() || 'Other');
+    hiddenEl.value = labels.join(', ') || 'None';
+  }
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const v = chip.dataset.value;
+      if(v === 'None'){
+        chips.forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        otherWrap.style.display='none'; otherEl.value='';
+      } else {
+        container.querySelector('.chip[data-value="None"]').classList.remove('active');
+        chip.classList.toggle('active');
+        if(v === 'Other') otherWrap.style.display = chip.classList.contains('active') ? 'block' : 'none';
+        if(v === 'Other' && !chip.classList.contains('active')) otherEl.value='';
+      }
+      if(!chips.some(c=>c.classList.contains('active'))) container.querySelector('.chip[data-value="None"]').classList.add('active');
+      recompute();
+    });
+  });
+  otherEl.addEventListener('input', recompute);
+  recompute();
+  function reset(){
+    chips.forEach(c=>c.classList.toggle('active', c.dataset.value==='None'));
+    otherWrap.style.display='none'; otherEl.value=''; hiddenEl.value='None';
+  }
+  reset.set = function(values, otherText){
+    reset();
+    (values||[]).forEach(v => { const c = chips.find(x=>x.dataset.value===v); if(c) c.click(); });
+    if(otherText){
+      const o = chips.find(x=>x.dataset.value==='Other');
+      if(!o.classList.contains('active')) o.click();
+      otherEl.value = otherText; otherEl.dispatchEvent(new Event('input'));
+    }
+  };
+  return reset;
+}
+
+function initToggleChips(containerId, hiddenId, onChange){
+  const container = document.getElementById(containerId), hiddenEl = document.getElementById(hiddenId);
+  const chips = Array.from(container.querySelectorAll('.chip'));
+  const defaultValue = (chips.find(c=>c.classList.contains('active')) || chips[0]).dataset.value;
+  function setActive(value){
+    chips.forEach(c=>c.classList.toggle('active', c.dataset.value===value));
+    hiddenEl.value = value;
+    if(onChange) onChange(value);
+  }
+  chips.forEach(chip => chip.addEventListener('click', () => setActive(chip.dataset.value)));
+  return { setActive, reset: () => setActive(defaultValue) };
+}
+
+/* ---------------- staff ---------------- */
+const STAFF_KEY = 'nanotech_staff';
+function getStaffList(){
+  try{
+    const list = JSON.parse(localStorage.getItem(STAFF_KEY)) || [];
+    return list.map(s => typeof s === 'string' ? {name:s, password:''} : s);
+  }catch(e){ return []; }
+}
+function saveStaffList(list){ localStorage.setItem(STAFF_KEY, JSON.stringify(list)); }
+function addStaffMember(name, password){
+  name = name.trim();
+  if(!name) return false;
+  const list = getStaffList();
+  if(list.some(s=>s.name.toLowerCase()===name.toLowerCase())) return false;
+  list.push({name, password:(password||'').trim()});
+  saveStaffList(list);
+  populateStaffSelect('bStaff'); populateStaffSelect('sStaff'); populateStaffSelect('rsStaff');
+  renderStaffScreen();
+  return true;
+}
+function removeStaffMember(name){
+  saveStaffList(getStaffList().filter(s=>s.name!==name));
+  populateStaffSelect('bStaff'); populateStaffSelect('sStaff'); populateStaffSelect('rsStaff');
+  renderStaffScreen();
+}
+function changeStaffPassword(name){
+  const next = prompt('New password for '+name+':');
+  if(next === null) return;
+  const list = getStaffList();
+  const s = list.find(s=>s.name===name);
+  if(s){ s.password = next.trim(); saveStaffList(list); }
+}
+function verifyStaffPassword(name, password){
+  const s = getStaffList().find(s=>s.name===name);
+  return !!s && s.password === password;
+}
+function populateStaffSelect(selectId){
+  const el = document.getElementById(selectId);
+  if(!el) return;
+  const prevValue = el.value;
+  const list = getStaffList();
+  el.innerHTML = '<option value="" disabled '+(prevValue?'':'selected')+'>Select staff member</option>'
+    + list.map(s=>'<option'+(s.name===prevValue?' selected':'')+'>'+escapeHtml(s.name)+'</option>').join('');
+}
+function renderStaffScreen(){
+  const list = getStaffList();
+  const el = document.getElementById('staffList');
+  if(list.length===0){
+    el.innerHTML = '<div class="empty-state"><div class="big">No staff added yet</div>Add names so they can be picked from a list and sign in to the repair tracker.</div>';
+    return;
+  }
+  el.innerHTML = list.map(s =>
+    '<div class="staff-list-row"><span class="staff-name">'+escapeHtml(s.name)+'</span>'
+    + '<div class="staff-actions">'
+    + '<button type="button" class="staff-change-pw" onclick="changeStaffPassword(this.dataset.name)" data-name="'+escapeHtml(s.name)+'">Change password</button>'
+    + '<button type="button" class="staff-remove" onclick="removeStaffMember(this.dataset.name)" data-name="'+escapeHtml(s.name)+'">Remove</button>'
+    + '</div></div>'
+  ).join('');
+}
+function openStaffScreen(){ renderStaffScreen(); showScreen('staff'); }
+function submitNewStaff(){
+  const nameInput = document.getElementById('newStaffName');
+  const pwInput = document.getElementById('newStaffPassword');
+  const ok = addStaffMember(nameInput.value, pwInput.value);
+  if(ok){ nameInput.value = ''; pwInput.value = ''; }
+  else if(nameInput.value.trim()){ alert('That name is already on the staff list.'); }
+}
+
+/* ---------------- device data (Device Specs API, through the website) ---------------- */
+const SPEC_P = {};
+const mkKey = (b,n) => b+'|'+String(n).toLowerCase().replace(/^(apple|samsung|google|huawei|sony|xiaomi)\s+/,'').replace(/[^a-z0-9]/g,'');
+function mergeCatalogApp(c){
+  if(!c || c.source!=='devicespecs') return;
+  for(const [b,list] of Object.entries(c.brands||{})){
+    if(!DEVICE_CATALOG[b]) continue;
+    const have = new Set(DEVICE_CATALOG[b].map(n => mkKey(b,n)));
+    list.forEach(m => { const k = mkKey(b,m.n); if(!have.has(k)){ have.add(k); DEVICE_CATALOG[b].push(m.n); } });
+  }
+}
+function specLineApp(s){
+  const sp = s.sp || {};
+  return [s.y, sp.scr, sp.chip, sp.ram && sp.ram+' RAM', sp.bat, sp.cam && sp.cam+' camera'].filter(Boolean).join(' · ');
+}
+function fetchSpecApp(brand, model){
+  const k = mkKey(brand, model);
+  if(!SPEC_P[k]) SPEC_P[k] = fetch('/api/spec?brand='+encodeURIComponent(brand)+'&model='+encodeURIComponent(model)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return SPEC_P[k];
+}
+const DEFAULT_COLOUR_OPTS = document.getElementById('bColourSel').innerHTML;
+const DEFAULT_CAP_OPTS = document.getElementById('bCapacitySel').innerHTML;
+function keepValue(sel, cur){
+  if(!cur) return;
+  if(Array.from(sel.options).some(o => o.value===cur)) sel.value = cur;
+  else if(cur !== 'Other'){ sel.insertBefore(new Option(cur, cur), sel.querySelector('option[value="Other"]')); sel.value = cur; }
+}
+function restoreBuyOptions(){
+  [['bColourSel', DEFAULT_COLOUR_OPTS], ['bCapacitySel', DEFAULT_CAP_OPTS]].forEach(([id, html]) => {
+    const sel = document.getElementById(id), cur = sel.value;
+    sel.innerHTML = html; keepValue(sel, cur);
+  });
+}
+function rebuildSelect(selId, otherId, names){
+  const sel = document.getElementById(selId), other = document.getElementById(otherId);
+  const cur = sel.value, target = cur==='Other' ? other.value.trim() : cur;
+  sel.innerHTML = '<option value="">Not specified</option>' + names.map(n => '<option>'+escapeHtml(n)+'</option>').join('') + '<option value="Other">Other</option>';
+  if(!target) return;
+  const hit = names.find(n => n.toLowerCase()===target.toLowerCase());
+  if(hit){ sel.value = hit; sel.dispatchEvent(new Event('change')); }
+  else if(cur === 'Other'){ sel.value = 'Other'; }
+  else keepValue(sel, cur);
+}
+function applyBuySpec(spec){
+  const line = document.getElementById('bSpecLine'), t = spec ? specLineApp(spec) : '';
+  line.textContent = t; line.hidden = !t;
+  if(!spec) return;
+  if(spec.c && spec.c.length) rebuildSelect('bColourSel', 'bColourOtherText', spec.c);
+  if(spec.s && spec.s.length) rebuildSelect('bCapacitySel', 'bCapacityOtherText', spec.s.map(g => g>=1024 && g%1024===0 ? (g/1024)+'TB' : g+'GB'));
+}
+document.addEventListener('nt-model', async ev => {
+  const d = ev.detail;
+  if(d.hiddenId !== 'bDevice') return;
+  const line = document.getElementById('bSpecLine');
+  if(!d.model || d.model==='__other__' || !window.NT_STAFF){ line.hidden = true; line.textContent = ''; restoreBuyOptions(); return; }
+  if(!window.__prefilling){ resetCapacity(); resetColour(); }
+  const spec = await fetchSpecApp(d.brand, d.model);
+  if(document.getElementById('bBrand').value !== d.brand || document.getElementById('bModelSel').value !== d.model) return;
+  applyBuySpec(spec && (spec.c || spec.sp || spec.s) ? spec : null);
+});
+
+/* ---------------- website trade-ins ---------------- */
+const DIM={phone:[70,140,12],tablet:[120,160,10],watch:[64,78,18],laptop:[150,96,6]};
+function pcol(b,n,t){
+ if(b==="Apple"){if(t==="laptop")return /Pro/.test(n)?"#3b3d42":"#c6c9d0";if(t==="watch")return /Ultra/.test(n)?"#c9ccd3":"#8d9099";if(t==="tablet")return "#c9ccd3";
+  if(/17 Pro/.test(n))return "#d9783a";if(/Air/.test(n))return "#dfe2e8";if(/Pro/.test(n))return "#8f8a84";if(/17$/.test(n))return "#a9bddb";if(/16$/.test(n))return "#e6a9c2";return "#4b5362"}
+ if(b==="Samsung")return /S26/.test(n)?"#24262c":/Ultra/.test(n)?"#7d8794":"#6f7a99";
+ return b==="Google"?"#8fa89a":"#c9bba9"}
+function lap(c,b){return `<svg viewBox="0 0 170 116" width="170" height="116" role="img" aria-label="Laptop"><rect x="22" y="8" width="126" height="82" rx="7" fill="${c}"/><rect x="28" y="14" width="114" height="70" rx="3" fill="var(--scr)"/><ellipse cx="85" cy="60" rx="40" ry="16" fill="#fff" fill-opacity=".08"/>${b==="Apple"?'<rect x="76" y="14" width="18" height="5" rx="2.5" fill="'+c+'"/>':''}<path d="M6 94h158l-8 14H14z" fill="${c}"/><rect x="68" y="94" width="34" height="4" rx="2" fill="#000" fill-opacity=".2"/></svg>`}
+function wat(c,b,n){const ap=b==="Apple",ul=/Ultra/.test(n);
+ let s=`<svg viewBox="0 0 80 130" width="80" height="130" role="img" aria-label="${n}"><rect x="22" y="0" width="36" height="40" rx="8" fill="#3a3a3d"/><rect x="22" y="90" width="36" height="40" rx="8" fill="#3a3a3d"/>`;
+ s+=ap?`<rect x="12" y="32" width="56" height="66" rx="${ul?12:18}" fill="${c}"/><rect x="17" y="37" width="46" height="56" rx="${ul?8:14}" fill="var(--scr)"/>${ul?'<rect x="68" y="58" width="5" height="14" rx="2" fill="#ff7a1a"/>':'<rect x="68" y="52" width="5" height="12" rx="2" fill="'+c+'"/>'}`:`<circle cx="40" cy="65" r="31" fill="${c}"/><circle cx="40" cy="65" r="26" fill="var(--scr)"/><rect x="69" y="58" width="5" height="12" rx="2" fill="${c}"/>`;
+ return s+`<line x1="40" y1="65" x2="40" y2="49" stroke="#fff" stroke-width="2"/><line x1="40" y1="65" x2="52" y2="71" stroke="#fff" stroke-width="2"/></svg>`}
+function drawBack(t,b,n,col){
+ const c=pcol(b,n,t);if(t==="laptop")return lap(c,b);if(t==="watch")return wat(c,b,n);
+ const[w,h,r]=DIM[t],x=8,y=8,W=w+16,H=h+16;
+ const L=(cx,cy,rr)=>`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#15161a" stroke="#fff" stroke-opacity=".35"/>`;
+ const B=(bx,by,bw,bh,rx,f="#fff",o=".22")=>`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${rx}" fill="${f}" fill-opacity="${o}"/>`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${n}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+ if(t==="tablet"){const pro=/Pro/.test(n);
+  s+=b==="Apple"||b==="Xiaomi"?B(x+6,y+6,30,30,9)+L(x+15,y+15,5)+(pro?L(x+27,y+15,5):"")+(pro?L(x+21,y+28,4):""):L(x+w/2,y+10,4)}
+ else if(b==="Apple"){
+  if(/XR|16e/.test(n))s+=L(x+18,y+16,7);
+  else if(/X$|XS/.test(n))s+=B(x+6,y+6,24,38,11)+L(x+18,y+17,6)+L(x+18,y+32,6);
+  else if(/17 Pro/.test(n))s+=B(x+4,y+10,w-8,34,10)+L(x+17,y+27,7)+L(x+35,y+27,7)+L(x+53,y+27,7);
+  else if(/Air/.test(n))s+=B(x+4,y+10,w-8,26,10)+L(x+20,y+23,7);
+  else if(/Pro/.test(n))s+=B(x+6,y+6,36,36,9)+L(x+16,y+16,6)+L(x+31,y+16,6)+L(x+23,y+30,6);
+  else if(/17$/.test(n))s+=B(x+4,y+10,w-8,26,10)+L(x+20,y+23,7)+L(x+36,y+23,7);
+  else if(/16( Plus)?$/.test(n))s+=B(x+6,y+6,24,38,11)+L(x+18,y+17,6)+L(x+18,y+32,6);
+  else s+=B(x+6,y+6,36,36,9)+L(x+16,y+16,6)+L(x+31,y+31,6)}
+ else if(b==="Samsung"){
+  if(/Flip/.test(n))s+=`<line x1="${x}" y1="${y+h/2}" x2="${x+w}" y2="${y+h/2}" stroke="#000" stroke-opacity=".25"/>`+B(x+6,y+6,26,20,6,"#15161a",".85")+L(x+14,y+16,4)+L(x+24,y+16,4);
+  else{s+=L(x+18,y+16,6)+L(x+18,y+34,6)+L(x+18,y+52,6);if(/Ultra/.test(n))s+=L(x+18,y+70,6)}}
+ else if(b==="Google")s+=B(x,y+h*.2,w,24,0,"#15161a",".85")+L(x+w*.28,y+h*.2+12,6)+L(x+w*.5,y+h*.2+12,6)+(/Pro/.test(n)?L(x+w*.72,y+h*.2+12,6):"");
+ else{if(/Ultra/.test(n))s+=L(x+32,y+32,25)+L(x+24,y+24,6)+L(x+40,y+24,6)+L(x+32,y+40,6);else s+=B(x+6,y+6,38,38,14,"#15161a",".85")+L(x+17,y+17,6)+L(x+33,y+17,6)+L(x+17,y+33,6)}
+ return s+"</svg>"}
+const COLS={Apple:"#b7b9c4",Samsung:"#aab4c8",Google:"#a9b9b0",OnePlus:"#b9a9a9",Huawei:"#c8b0b4",Xiaomi:"#bfb2a8",Sony:"#a9aab9"};
+
+
+const APP_IC = {
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  inbox:'<path d="M3 13l3-8h12l3 8"/><path d="M3 13v6h18v-6h-5l-1 2h-6l-1-2z"/>'
+};
+const appIcon = (n, c) => '<svg class="ic '+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+APP_IC[n]+'</svg>';
+
+const TRADE_URL_KEY = 'nanotech_tradein_url';
+const TRADE_BRANDS = ['Apple','Samsung','Google','OnePlus','Huawei','Xiaomi','Sony'];
+let tradeBase = '', tradeKey = '', tradeItems = [], repairBookings = [], tradeFilter = 'accept', activeTrade = null, activeBooking = null, bookingFilter = 'new';
+
+function normaliseSiteUrl(v){
+  v = (v||'').trim(); if(!v) return '';
+  if(!/^https?:\/\//i.test(v)) v = 'https://'+v;
+  try{ return new URL(v).origin; }catch(e){ return ''; }
+}
+function formatPhone(p){
+  const d = String(p||'').replace(/\D/g,'');
+  if(/^44\d{10}$/.test(d)) return '0'+d.slice(2);
+  return d ? '+'+d : '';
+}
+function tradeType(t){
+  if(t.details && t.details.type) return t.details.type;
+  const m = (t.model||'').toLowerCase();
+  if(/watch/.test(m)) return 'watch';
+  if(/ipad|\btab\b|\bpad\b|tablet/.test(m)) return 'tablet';
+  if(/book/.test(m)) return 'laptop';
+  return 'phone';
+}
+function parseTrade(t){
+  const d = t.details || null;
+  let brand='', model='', capacity='', colour='', condition='', faults=[], battery='';
+  if(d){
+    brand=d.brand||''; model=d.model||''; capacity=d.capacity||''; colour=d.colour||'';
+    condition=d.condition||''; faults=(d.faults||[]).slice(); battery=d.battery||'';
+  } else {
+    let m = (t.model||'').trim();
+    const cap = m.match(/\s+(\d+(?:GB|TB))$/i);
+    if(cap){ capacity = cap[1].toUpperCase(); m = m.slice(0, cap.index).trim(); }
+    brand = TRADE_BRANDS.find(b => m.toLowerCase().startsWith(b.toLowerCase()+' ')) || '';
+    model = brand ? m.slice(brand.length).trim() : m;
+    const desc = t.desc || '';
+    const g = desc.match(/Condition:\s*Grade\s*([ABC])(?:\s*\(([^)]*)\))?/i);
+    if(g){
+      condition = {A:'Excellent', B:'Fair', C:'Poor'}[g[1].toUpperCase()];
+      if(g[2]) faults = g[2].split(',').map(x=>x.trim()).filter(Boolean).map(x => ({'Screen':'Cracked screen','Camera':'Camera fault','Charging port':'Charging port issue','Keyboard':'Keyboard fault','Trackpad':'Trackpad fault'}[x] || x));
+    }
+    const b = desc.match(/Battery health:\s*(.+)/i); if(b) battery = b[1].trim();
+  }
+  if(/^under 80/i.test(battery) && !faults.includes('Battery issue')) faults.push('Battery issue');
+  return {brand, model, capacity, colour, condition, faults};
+}
+function tradeIllustration(t){
+  const p = parseTrade(t);
+  const brand = TRADE_BRANDS.includes(p.brand) ? p.brand : 'Apple';
+  try{ return drawBack(tradeType(t), brand, p.model||'x', COLS[brand]); }catch(e){ return ''; }
+}
+function prefillBuyFromTrade(t){
+  window.__prefilling = true;
+  try{ prefillBuyInner(t); } finally { window.__prefilling = false; }
+}
+function prefillBuyInner(t){
+  const p = parseTrade(t);
+  if(TRADE_BRANDS.includes(p.brand)) resetBuyDevice.set(p.brand, p.model);
+  else resetBuyDevice.set('Other', '', ((p.brand ? p.brand+' ' : '')+p.model).trim());
+  resetCapacity.set(p.capacity);
+  resetColour.set(p.colour);
+  const cond = document.getElementById('bCondition');
+  if(p.condition && Array.from(cond.options).some(o=>o.value===p.condition)) cond.value = p.condition;
+  const known = Array.from(document.querySelectorAll('#bFaultChips .chip')).map(c=>c.dataset.value);
+  resetFaults.set(p.faults.filter(f => known.includes(f) && f!=='None' && f!=='Other'), p.faults.filter(f => !known.includes(f)).join(', '));
+  document.getElementById('bSellerName').value = t.name || '';
+  document.getElementById('bSellerContact').value = formatPhone(t.phone);
+  if(t.kind==='accept' && t.offer) document.getElementById('bPrice').value = t.offer;
+}
+function updateTradeBanners(){
+  document.querySelectorAll('.trade-banner').forEach(b => {
+    if(!activeTrade){ b.hidden = true; return; }
+    const t = activeTrade;
+    b.querySelector('.tb-ill').innerHTML = tradeIllustration(t);
+    b.querySelector('.tb-title').textContent = 'Website trade-in · ' + (t.kind==='accept' ? 'Accepted £'+t.offer : t.kind==='counter' ? 'Customer wants £'+t.counter+' (our offer £'+t.offer+')' : 'Price enquiry');
+    b.querySelector('.tb-sub').textContent = [t.model, t.name || 'No name given'].join(' · ');
+    b.hidden = false;
+  });
+}
+
+async function loadTradeItems(){
+  const res = await fetch(tradeBase+'/api/inbox', {headers:{'x-staff-key':tradeKey}, cache:'no-store'});
+  if(res.status===401) throw new Error('unauthorised');
+  if(!res.ok) throw new Error('bad status');
+  const items = await res.json();
+  if(!Array.isArray(items)) throw new Error('unexpected reply');
+  tradeItems = items.filter(i => i.kind !== 'repair');
+  repairBookings = items.filter(i => i.kind === 'repair');
+}
+async function openTradeInboxEmbedded(){
+  tradeBase = window.NT_STAFF.origin; tradeKey = window.NT_STAFF.key; tradeFilter = 'accept';
+  try{ await loadTradeItems(); }
+  catch(e){ alert(e.message==='unauthorised' ? 'Your staff password has changed. Please log out and sign in again.' : "Couldn't load the trade-ins. Check your internet connection."); return; }
+  document.getElementById('tradeConnected').textContent = 'Signed in as staff';
+  renderTradeList(); showScreen('tradeInbox');
+}
+function openTradeSignIn(){
+  if(window.NT_STAFF){ openTradeInboxEmbedded(); return; }
+  let url = ''; try{ url = localStorage.getItem(TRADE_URL_KEY) || ''; }catch(e){}
+  if(!url && /^https?:$/.test(location.protocol)) url = location.origin;
+  document.getElementById('tsUrl').value = url;
+  document.getElementById('tsPassword').value = '';
+  document.getElementById('tsError').classList.remove('show');
+  showScreen('tradeSignIn');
+}
+document.getElementById('tradeSignInForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if(!f.checkValidity()){ f.reportValidity(); return; }
+  const err = document.getElementById('tsError'), btn = document.getElementById('tsSubmit');
+  const base = normaliseSiteUrl(val('tsUrl')), pw = document.getElementById('tsPassword').value;
+  const fail = m => { err.textContent = m; err.classList.add('show'); btn.disabled = false; btn.textContent = 'Sign in'; };
+  err.classList.remove('show');
+  if(!base){ fail("That doesn't look like a web address."); return; }
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  try{
+    const res = await fetch(base+'/api/inbox', {headers:{'x-staff-key':pw}, cache:'no-store'});
+    if(res.status===401){ fail('Wrong password.'); document.getElementById('tsPassword').value=''; return; }
+    if(!res.ok){ fail("That address didn't answer like the trade-in site (error "+res.status+")."); return; }
+    const items = await res.json();
+    if(!Array.isArray(items)) throw new Error('unexpected reply');
+    tradeBase = base; tradeKey = pw; tradeItems = items.filter(i => i.kind !== 'repair'); repairBookings = items.filter(i => i.kind === 'repair');
+    try{ localStorage.setItem(TRADE_URL_KEY, base); }catch(_){}
+    document.getElementById('tsPassword').value = '';
+    btn.disabled = false; btn.textContent = 'Sign in';
+    tradeFilter = 'accept';
+    document.getElementById('tradeConnected').textContent = 'Connected to ' + base.replace(/^https?:\/\//,'');
+    renderTradeList();
+    returnToScreen('tradeInbox');
+  }catch(ex){
+    fail("Couldn't reach the trade-in site. Check the address and your internet connection. If both are right, redeploy the website with the updated inbox.mjs file.");
+  }
+});
+
+function renderTradeList(){
+  const items = tradeItems.slice().sort((a,b) => a.at < b.at ? 1 : -1);
+  const shown = items.filter(r => tradeFilter==='done' ? r.done : tradeFilter==='open' ? !r.done : (!r.done && r.kind==='accept'));
+  document.querySelectorAll('#tradeInbox .chip').forEach(c => c.classList.toggle('active', c.dataset.tfilter===tradeFilter));
+  const list = document.getElementById('tradeList');
+  if(!shown.length){
+    list.innerHTML = '<div class="empty-state"><div class="big">Nothing here yet</div>'+(tradeFilter==='accept' ? 'Offers customers accept on the website will appear here.' : 'No requests to show.')+'</div>';
+    return;
+  }
+  list.innerHTML = shown.map(r => {
+    const label = {accept:'ACCEPTED', counter:'COUNTER', enquiry:'ENQUIRY'}[r.kind] || 'REQUEST';
+    const money = r.kind==='accept' ? '£'+r.offer : r.kind==='counter' ? 'wants £'+r.counter : 'needs a price';
+    const when = new Date(r.at).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+    return '<div class="rec-row" onclick="openTradeItem(\''+escapeHtml(r.id)+'\')">'
+      + '<span class="rec-ill">'+tradeIllustration(r)+'</span>'
+      + '<div class="rec-info"><div class="name">'+escapeHtml(r.model||'Device')+'</div>'
+      + '<div class="meta">'+escapeHtml(r.name||'No name')+' · '+escapeHtml(money)+' · '+escapeHtml(when)+'</div></div>'
+      + '<span class="status-badge">'+label+'</span><span class="rec-chevron">›</span></div>';
+  }).join('');
+}
+function setTradeFilter(f){ tradeFilter = f; renderTradeList(); }
+async function refreshTrades(){
+  try{ await loadTradeItems(); renderTradeList(); }
+  catch(e){
+    alert(e.message==='unauthorised' ? 'The password no longer works. Please sign in again.' : "Couldn't refresh. Check your internet connection.");
+    if(e.message==='unauthorised' && !window.NT_STAFF) goBack();
+  }
+}
+function openTradeItem(id){
+  const t = tradeItems.find(x => x.id===id);
+  if(!t) return;
+  if(t.done && !confirm('This request is already marked as done. Start an intake anyway?')) return;
+  resetBuyForms();
+  prefillBuyFromTrade(t);
+  activeTrade = t; updateTradeBanners();
+  showScreen('buyStep1');
+}
+function backToTradeInbox(){ renderTradeList(); returnToScreen('tradeInbox'); }
+async function markTradeDone(t){
+  const note = document.getElementById('confirmNote');
+  note.hidden = false; note.textContent = 'Marking the website request as done…';
+  try{
+    const res = await fetch(tradeBase+'/api/inbox', {method:'POST', headers:{'content-type':'application/json','x-staff-key':tradeKey}, body:JSON.stringify({id:t.id, done:true})});
+    if(!res.ok) throw new Error('bad status');
+    const local = tradeItems.find(x => x.id===t.id); if(local) local.done = true;
+    note.textContent = 'Website request marked as done.';
+  }catch(e){
+    note.textContent = "Saved here, but couldn't mark the website request as done. Tick it off in the website inbox.";
+  }
+}
+
+/* ---------------- website repair bookings ---------------- */
+async function openRepairBookings(){
+  if(window.NT_STAFF){ tradeBase = window.NT_STAFF.origin; tradeKey = window.NT_STAFF.key; }
+  try{ await loadTradeItems(); }
+  catch(e){ alert(e.message==='unauthorised' ? 'Your staff password has changed. Please log out and sign in again.' : "Couldn't load the bookings. Check your internet connection."); return; }
+  bookingFilter = 'new'; renderBookingList(); showScreen('repairBookings');
+}
+function renderBookingList(){
+  const items = repairBookings.slice().sort((a,b) => a.at < b.at ? 1 : -1);
+  const shown = items.filter(r => bookingFilter==='done' ? r.done : !r.done);
+  document.querySelectorAll('#repairBookings .chip').forEach(c => c.classList.toggle('active', c.dataset.bfilter===bookingFilter));
+  const list = document.getElementById('bookingList');
+  if(!shown.length){
+    list.innerHTML = '<div class="empty-state"><div class="big">'+(bookingFilter==='done' ? 'Nothing done yet' : 'No new bookings')+'</div>Repairs customers book on the website will appear here.</div>';
+    return;
+  }
+  list.innerHTML = shown.map(r => {
+    const d = r.details || {};
+    const what = (d.repairs && d.repairs.length) ? d.repairs.join(', ') : 'See message';
+    const when = new Date(r.at).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+    return '<div class="rec-row" onclick="openBooking(\''+escapeHtml(r.id)+'\')">'
+      + '<span class="rec-ill">'+tradeIllustration(r)+'</span>'
+      + '<div class="rec-info"><div class="name">'+escapeHtml(r.model||'Device')+'</div>'
+      + '<div class="meta">'+escapeHtml(r.name||'No name')+' · '+escapeHtml(what)+' · '+escapeHtml(when)+'</div></div>'
+      + '<span class="status-badge">BOOKING</span><span class="rec-chevron">›</span></div>';
+  }).join('');
+}
+function setBookingFilter(f){ bookingFilter = f; renderBookingList(); }
+async function refreshBookings(){
+  try{ await loadTradeItems(); renderBookingList(); }
+  catch(e){ alert(e.message==='unauthorised' ? 'The password no longer works. Please sign in again.' : "Couldn't refresh. Check your internet connection."); }
+}
+function openBooking(id){
+  const b = repairBookings.find(x => x.id===id);
+  if(!b) return;
+  if(b.done && !confirm('This booking is already marked as done. Log it again anyway?')) return;
+  openRepairForm();
+  const d = b.details || {};
+  if(TRADE_BRANDS.includes(d.brand)) resetRepairDevice.set(d.brand, d.model || 'Model not listed');
+  else resetRepairDevice.set('Other', '', b.model);
+  document.getElementById('rCustomerName').value = b.name || '';
+  document.getElementById('rCustomerContact').value = formatPhone(b.phone);
+  const what = (d.repairs && d.repairs.length) ? d.repairs.join(', ') : '';
+  document.getElementById('rIssue').value = (what + (d.message ? (what ? ' — ' : '') + d.message : '')) || String(b.desc||'').replace(/\n+/g,' · ');
+  document.getElementById('repairFormTitle').textContent = 'Log a repair (website booking)';
+  activeBooking = b;
+}
+async function markBookingDone(b){
+  const note = document.getElementById('repairNote');
+  note.hidden = false; note.textContent = 'Marking the website booking as done…';
+  try{
+    const res = await fetch(tradeBase+'/api/inbox', {method:'POST', headers:{'content-type':'application/json','x-staff-key':tradeKey}, body:JSON.stringify({id:b.id, done:true})});
+    if(!res.ok) throw new Error('bad status');
+    const local = repairBookings.find(x => x.id===b.id); if(local) local.done = true;
+    note.textContent = 'Website booking marked as done.';
+  }catch(e){
+    note.textContent = "Saved here, but couldn't mark the website booking as done. Tick it off in the website inbox.";
+  }
+}
+
+/* ---------------- repair tracker ---------------- */
+let currentRepairStaff = null;
+let editingRepairId = null;
+
+function openRepairSignIn(){
+  populateStaffSelect('rsStaff');
+  document.getElementById('rsPassword').value = '';
+  document.getElementById('rsError').classList.remove('show');
+  showScreen('repairSignIn');
+}
+
+document.getElementById('repairSignInForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if(!f.checkValidity()){ f.reportValidity(); return; }
+  const name = val('rsStaff');
+  const password = val('rsPassword');
+  if(name && verifyStaffPassword(name, password)){
+    currentRepairStaff = name;
+    document.getElementById('rsError').classList.remove('show');
+    document.getElementById('rsPassword').value = '';
+    document.getElementById('repairSignedInAs').textContent = 'Signed in as ' + name;
+    renderRepairList();
+    returnToScreen('repairTracker');
+  } else {
+    document.getElementById('rsError').classList.add('show');
+    document.getElementById('rsPassword').value = '';
+  }
+});
+
+function setRepairFixedFieldsDisabled(disabled){
+  ['rCustomerName','rCustomerContact','rDateReceived','rIssue'].forEach(id=>{
+    document.getElementById(id).disabled = disabled;
+  });
+}
+
+function openRepairForm(){
+  editingRepairId = null; activeBooking = null;
+  document.getElementById('repairEntryForm').reset();
+  resetRepairDevice();
+  locationToggle.reset();
+  partsToggle.reset();
+  setRepairFixedFieldsDisabled(false);
+  document.getElementById('rBrand').closest('.field').style.display = 'block';
+  document.getElementById('rDeviceReadonlyWrap').style.display = 'none';
+  document.getElementById('rDateReceived').value = todayStr();
+  document.getElementById('repairFormTitle').textContent = 'Log a repair';
+  document.getElementById('repairFormStaff').textContent = currentRepairStaff || '';
+  document.getElementById('repairSubmitBtn').textContent = 'Save repair';
+  document.getElementById('repairDeleteBtn').style.display = 'none';
+  showScreen('repairForm');
+}
+
+async function openRepairEdit(id){
+  const all = await dbGetAll();
+  const r = all.find(x=>x.id===id);
+  if(!r) return;
+  editingRepairId = id; activeBooking = null;
+  document.getElementById('repairFormTitle').textContent = 'Edit repair';
+  document.getElementById('repairFormStaff').textContent = r.loggedBy || '—';
+  document.getElementById('repairSubmitBtn').textContent = 'Save changes';
+  document.getElementById('repairDeleteBtn').style.display = 'block';
+
+  document.getElementById('rBrand').closest('.field').style.display = 'none';
+  document.getElementById('rModelWrap').style.display = 'none';
+  document.getElementById('rDeviceOtherWrap').style.display = 'none';
+  document.getElementById('rDevice').value = r.device;
+  document.getElementById('rDeviceReadonly').value = r.device;
+  document.getElementById('rDeviceReadonlyWrap').style.display = 'block';
+
+  document.getElementById('rCustomerName').value = r.customerName || '';
+  document.getElementById('rCustomerContact').value = r.customerContact || '';
+  document.getElementById('rDateReceived').value = r.dateReceived || '';
+  document.getElementById('rIssue').value = r.issue || '';
+  setRepairFixedFieldsDisabled(true);
+
+  locationToggle.setActive(r.location || 'In-house');
+  document.getElementById('rGivenTo').value = r.givenTo || '';
+  document.getElementById('rDueBy').value = r.dueBy || '';
+  partsToggle.setActive(r.partsOrdered || 'No');
+  document.getElementById('rOrderedFrom').value = r.orderedFrom || '';
+  document.getElementById('rPartsCost').value = r.partsCost || '';
+  document.getElementById('rStatus').value = r.status || 'In progress';
+  document.getElementById('rNotes').value = r.notes || '';
+
+  showScreen('repairForm');
+}
+
+document.getElementById('repairEntryForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if(!f.checkValidity()){ f.reportValidity(); return; }
+  if(editingRepairId){
+    const all = await dbGetAll();
+    const r = all.find(x=>x.id===editingRepairId);
+    if(!r) return;
+    r.location = val('rLocation'); r.givenTo = val('rGivenTo'); r.dueBy = val('rDueBy');
+    r.partsOrdered = val('rPartsOrdered'); r.orderedFrom = val('rOrderedFrom'); r.partsCost = val('rPartsCost');
+    r.status = val('rStatus'); r.notes = val('rNotes');
+    await dbAdd(r);
+    editingRepairId = null;
+  } else {
+    const record = {
+      id: Date.now(), type:'repair', createdAt: new Date().toISOString(),
+      loggedBy: currentRepairStaff,
+      device: val('rDevice'), customerName: val('rCustomerName'), customerContact: val('rCustomerContact'),
+      dateReceived: val('rDateReceived'), issue: val('rIssue'),
+      location: val('rLocation'), givenTo: val('rGivenTo'), dueBy: val('rDueBy'),
+      partsOrdered: val('rPartsOrdered'), orderedFrom: val('rOrderedFrom'), partsCost: val('rPartsCost'),
+      status: val('rStatus'), notes: val('rNotes')
+    };
+    const booking = activeBooking;
+    if(booking){ record.source = 'Website booking'; record.bookingId = booking.id; }
+    await dbAdd(record);
+    activeBooking = null;
+    var bookingDone = booking;
+  }
+  document.getElementById('repairNote').hidden = true;
+  renderRepairList();
+  returnToScreen('repairTracker');
+  if(typeof bookingDone !== 'undefined' && bookingDone) markBookingDone(bookingDone);
+});
+
+async function deleteRepairEntry(){
+  if(!editingRepairId) return;
+  if(!confirm('Delete this repair record? This cannot be undone.')) return;
+  await dbDelete(editingRepairId);
+  editingRepairId = null;
+  renderRepairList();
+  returnToScreen('repairTracker');
+}
+
+async function renderRepairList(){
+  const all = (await dbGetAll()).filter(r=>r.type==='repair');
+  all.sort((a,b)=>b.id-a.id);
+  const list = document.getElementById('repairList');
+  if(all.length===0){
+    list.innerHTML = '<div class="empty-state"><div class="big">No repairs logged yet</div>Repairs you log will appear here.</div>';
+    return;
+  }
+  list.innerHTML = all.map(r =>
+    '<div class="rec-row" onclick="openRepairEdit('+r.id+')">'
+    + '<span class="status-badge">'+escapeHtml(r.status)+'</span>'
+    + '<div class="rec-info"><div class="name">'+escapeHtml(r.device||'Device')+'</div>'
+    + '<div class="meta">'+escapeHtml(r.customerName||'')+' · '+escapeHtml(r.dateReceived||'')+(r.source ? ' · website' : '')+'</div></div>'
+    + '<span class="rec-chevron">›</span></div>'
+  ).join('');
+}
+
+/* ---------------- form submission ---------------- */
+let lastRecord = null;
+
+document.getElementById('buyStep1Form').addEventListener('submit', e => {
+  e.preventDefault();
+  if(!e.target.checkValidity()){ e.target.reportValidity(); return; }
+  showScreen('buyStep2');
+});
+
+document.getElementById('buyStep2Form').addEventListener('submit', e => {
+  e.preventDefault();
+  if(!e.target.checkValidity()){ e.target.reportValidity(); return; }
+  showScreen('buyStep3');
+});
+
+document.getElementById('buyStep3Form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!e.target.checkValidity()){ e.target.reportValidity(); return; }
+  const record = {
+    id: Date.now(),
+    type: 'buy',
+    createdAt: new Date().toISOString(),
+    device: val('bDevice'), staff: val('bStaff'), imei: val('bImei'),
+    date: val('bDate'), imeiCheck: val('bImeiCheck'),
+    idPhoto: buyPhotoDataURL,
+    capacity: val('bCapacity'), condition: val('bCondition'), colour: val('bColour'),
+    faults: val('bFaults') || 'None',
+    sellerName: val('bSellerName'), sellerContact: val('bSellerContact'),
+    accountName: val('bAccountName'), sortCode: val('bSortCode'), accountNumber: val('bAccountNumber'),
+    agreedPrice: val('bPrice'),
+    specs: document.getElementById('bSpecLine').textContent || ''
+  };
+  const trade = activeTrade;
+  if(trade){ record.source='Trade-in'; record.tradeId=trade.id; record.tradeKind=trade.kind; record.tradeOffer=trade.offer; record.tradeCounter=trade.counter; record.tradeDesc=trade.desc; }
+  await dbAdd(record);
+  lastRecord = record;
+  showConfirm('Purchase saved', record);
+  if(trade){ activeTrade = null; updateTradeBanners(); markTradeDone(trade); }
+});
+
+document.getElementById('sellForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if(!f.checkValidity()){ f.reportValidity(); return; }
+  const record = {
+    id: Date.now(),
+    type: 'sell',
+    createdAt: new Date().toISOString(),
+    buyerName: val('sBuyerName'), buyerContact: val('sBuyerContact'), staff: val('sStaff'),
+    model: val('sModel'), imei: val('sImei'), grade: val('sGrade'),
+    price: val('sPrice'), date: val('sDate')
+  };
+  await dbAdd(record);
+  lastRecord = record;
+  showConfirm('Sale saved', record);
+});
+
+function val(id){ return document.getElementById(id).value.trim(); }
+
+function showConfirm(title, record){
+  document.getElementById('confirmTitle').textContent = title;
+  const label = record.type==='buy' ? record.device : record.model;
+  document.getElementById('confirmSub').textContent = (label||'Device') + ' · ' + record.date;
+  document.getElementById('confirmPhotoBtn').style.display = (record.type==='buy' && record.idPhoto) ? 'block' : 'none';
+  document.getElementById('confirmTradeBtn').style.display = record.source==='Trade-in' ? 'block' : 'none';
+  const note = document.getElementById('confirmNote'); note.hidden = true; note.textContent = '';
+  showScreen('confirm');
+}
+
+function recordSummaryText(r){
+  if(r.type==='buy'){
+    return [
+      'NANO TECH — Purchase record','',
+      'Device: '+r.device, 'Staff (bought by): '+r.staff, 'IMEI/Serial: '+r.imei,
+      'Date: '+r.date, 'IMEI check: '+r.imeiCheck, 'Capacity: '+(r.capacity||'-'),
+      'Condition: '+r.condition, 'Colour: '+(r.colour||'-'), 'Faults: '+r.faults,
+      'Seller name: '+r.sellerName, 'Seller contact: '+(r.sellerContact||'-'),
+      'Account holder: '+r.accountName, 'Sort code: '+r.sortCode, 'Account number: '+r.accountNumber,
+      'Price agreed: '+(r.agreedPrice ? '£'+r.agreedPrice : '-'), 'Specs: '+(r.specs || '-')
+    ].concat(r.source ? ['Source: Website trade-in', "Customer's answers: "+(r.tradeDesc||'').replace(/\n+/g,' | ')] : []).join('\n');
+  }
+  return [
+    'NANO TECH — Sale record','',
+    'Phone model: '+r.model, 'IMEI: '+r.imei, 'Grade: '+r.grade, 'Price sold: £'+r.price,
+    'Date: '+r.date, 'Staff (sold by): '+r.staff,
+    'Buyer name: '+r.buyerName, 'Buyer contact: '+(r.buyerContact||'-')
+  ].join('\n');
+}
+
+async function shareCurrentRecord(){
+  if(!lastRecord) return;
+  const text = recordSummaryText(lastRecord);
+  const blob = new Blob([text], {type:'text/plain'});
+  const label = (lastRecord.type==='buy' ? lastRecord.device : lastRecord.model || 'device').replace(/[^a-z0-9]+/gi,'_');
+  await shareOrDownload(blob, 'NanoTech_'+lastRecord.type+'_'+label+'_'+lastRecord.date+'.txt', 'text/plain');
+}
+async function shareCurrentPhoto(){
+  if(!lastRecord || !lastRecord.idPhoto) return;
+  const blob = dataURLtoBlob(lastRecord.idPhoto);
+  await shareOrDownload(blob, 'NanoTech_ID_'+(lastRecord.sellerName||'customer').replace(/[^a-z0-9]+/gi,'_')+'.jpg', 'image/jpeg');
+}
+function newEntrySameType(){
+  if(!lastRecord) { showScreen('menu'); return; }
+  startForm(lastRecord.type);
+}
+function backToMenuFromConfirm(){ returnToScreen('menu'); }
+
+/* ---------------- records list ---------------- */
+let currentFilter = 'all';
+function setFilter(f){
+  currentFilter = f;
+  document.querySelectorAll('#records .chip').forEach(c=>c.classList.toggle('active', c.dataset.filter===f));
+  renderRecords();
+}
+async function renderRecords(){
+  const all = (await dbGetAll()).filter(r=>r.type!=='repair');
+  all.sort((a,b)=>b.id-a.id);
+  const filtered = currentFilter==='all' ? all : all.filter(r=>r.type===currentFilter);
+  const list = document.getElementById('recList');
+  if(filtered.length===0){
+    list.innerHTML = '<div class="empty-state"><div class="big">No records yet</div>Saved purchases and sales will appear here.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(r=>{
+    const name = r.type==='buy' ? r.device : r.model;
+    const person = r.type==='buy' ? r.sellerName : r.buyerName;
+    return '<div class="rec-row" onclick="openDetail('+r.id+')">'
+      + '<span class="rec-badge">'+(r.type==='buy'?(r.source?'TRADE-IN':'BUY'):'SELL')+'</span>'
+      + '<div class="rec-info"><div class="name">'+escapeHtml(name||'Untitled')+'</div>'
+      + '<div class="meta">'+escapeHtml(person||'')+' · '+escapeHtml(r.date||'')+'</div></div>'
+      + '<span class="rec-chevron">›</span></div>';
+  }).join('');
+}
+function escapeHtml(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------------- detail ---------------- */
+let currentDetailRecord = null;
+async function openDetail(id){
+  const all = await dbGetAll();
+  const r = all.find(x=>x.id===id);
+  if(!r) return;
+  currentDetailRecord = r;
+  const c = document.getElementById('detailContent');
+  const name = r.type==='buy' ? r.device : r.model;
+  let rows = [];
+  if(r.type==='buy'){
+    rows = [
+      ['Type','Purchase'], ['Device', r.device], ['Staff (bought by)', r.staff],
+      ['IMEI / serial', r.imei], ['Date', r.date], ['IMEI check', r.imeiCheck],
+      ['Capacity', r.capacity||'-'], ['Condition', r.condition], ['Colour', r.colour||'-'],
+      ['Faults', r.faults], ['Seller name', r.sellerName], ['Seller contact', r.sellerContact||'-'],
+      ['Account holder', r.accountName], ['Sort code', r.sortCode], ['Account number', r.accountNumber],
+      ['Price agreed', r.agreedPrice ? '£'+r.agreedPrice : '-'],
+      ['Specs', r.specs || '-']
+    ];
+    if(r.source){
+      rows.push(['Source','Website trade-in'],
+        ['Website request', r.tradeKind==='accept' ? 'Accepted £'+r.tradeOffer : r.tradeKind==='counter' ? 'Counter offer £'+r.tradeCounter : 'Enquiry'],
+        ["Customer's answers", (r.tradeDesc||'').replace(/\n+/g,' · ')]);
+    }
+  } else {
+    rows = [
+      ['Type','Sale'], ['Phone model', r.model], ['IMEI', r.imei], ['Grade', r.grade],
+      ['Price sold', '£'+r.price], ['Date', r.date], ['Staff (sold by)', r.staff],
+      ['Buyer name', r.buyerName], ['Buyer contact', r.buyerContact||'-']
+    ];
+  }
+  c.innerHTML =
+    '<h1>'+escapeHtml(name||'Record')+'</h1>'
+    + '<div class="sub">'+(r.type==='buy'?'Purchase':'Sale')+' · Saved '+new Date(r.createdAt).toLocaleString()+'</div>'
+    + (r.type==='buy' && r.idPhoto ? '<img id="dIdPreview" style="display:block" src="'+r.idPhoto+'">' : '')
+    + rows.map(([k,v])=>'<div class="kv-row"><span class="k">'+escapeHtml(k)+'</span><span class="v">'+escapeHtml(v)+'</span></div>').join('')
+    + '<div class="form-actions stack">'
+    + '<button class="btn btn-outline-dark" onclick="shareDetailRecord()">Export this record</button>'
+    + (r.type==='buy' && r.idPhoto ? '<button class="btn btn-outline-dark" onclick="shareDetailPhoto()">Save ID photo</button>' : '')
+    + '<button class="btn-ghost" onclick="deleteDetailRecord()">Delete record</button>'
+    + '</div>';
+  showScreen('detail');
+}
+async function shareDetailRecord(){
+  if(!currentDetailRecord) return;
+  const text = recordSummaryText(currentDetailRecord);
+  const blob = new Blob([text], {type:'text/plain'});
+  const r = currentDetailRecord;
+  const label = (r.type==='buy'?r.device:r.model || 'device').replace(/[^a-z0-9]+/gi,'_');
+  await shareOrDownload(blob, 'NanoTech_'+r.type+'_'+label+'_'+r.date+'.txt', 'text/plain');
+}
+async function shareDetailPhoto(){
+  if(!currentDetailRecord || !currentDetailRecord.idPhoto) return;
+  const blob = dataURLtoBlob(currentDetailRecord.idPhoto);
+  await shareOrDownload(blob, 'NanoTech_ID_'+(currentDetailRecord.sellerName||'customer').replace(/[^a-z0-9]+/gi,'_')+'.jpg', 'image/jpeg');
+}
+async function deleteDetailRecord(){
+  if(!currentDetailRecord) return;
+  if(!confirm('Delete this record? This cannot be undone.')) return;
+  await dbDelete(currentDetailRecord.id);
+  goBack();
+  renderRecords();
+}
+
+/* ---------------- export all ---------------- */
+async function exportAllCSV(){
+  const all = (await dbGetAll()).filter(r=>r.type!=='repair');
+  if(all.length===0){ alert('No records to export yet.'); return; }
+  all.sort((a,b)=>a.id-b.id);
+  const header = ['Type','Date','Device/Model','IMEI/Serial','Condition/Grade','Colour','Capacity','Faults','IMEI Check','Staff Member','Customer Name','Customer Contact','Account Holder','Sort Code','Account Number','Price Paid (GBP)','Price Sold (GBP)','Source','Saved At'];
+  const lines = [header.map(csvEsc).join(',')];
+  all.forEach(r=>{
+    let row;
+    if(r.type==='buy'){
+      row = ['Purchase', r.date, r.device, r.imei, r.condition, r.colour, r.capacity, r.faults, r.imeiCheck, r.staff, r.sellerName, r.sellerContact, r.accountName, r.sortCode, r.accountNumber, r.agreedPrice||'', '', r.source||'Walk-in', r.createdAt];
+    } else {
+      row = ['Sale', r.date, r.model, r.imei, r.grade, '', '', '', '', r.staff, r.buyerName, r.buyerContact, '', '', '', '', r.price, '', r.createdAt];
+    }
+    lines.push(row.map(csvEsc).join(','));
+  });
+  const blob = new Blob([lines.join('\n')], {type:'text/csv'});
+  await shareOrDownload(blob, 'NanoTech_Records_'+todayStr()+'.csv', 'text/csv');
+}
+
+/* ---------------- init ---------------- */
+document.getElementById('bDate').value = todayStr();
+document.getElementById('sDate').value = todayStr();
+const resetBuyDevice = initDeviceCascade('bBrand','bModelWrap','bModelSel','bDeviceOtherWrap','bDeviceOtherText','bDevice');
+const resetSellDevice = initDeviceCascade('sBrand','sModelWrap','sModelSel','sDeviceOtherWrap','sDeviceOtherText','sModel');
+const resetCapacity = initSimpleOther('bCapacitySel','bCapacityOtherWrap','bCapacityOtherText','bCapacity');
+const resetColour = initSimpleOther('bColourSel','bColourOtherWrap','bColourOtherText','bColour');
+const resetFaults = initFaultChips('bFaultChips','bFaultsOtherWrap','bFaultsOtherText','bFaults');
+populateStaffSelect('bStaff');
+populateStaffSelect('sStaff');
+populateStaffSelect('rsStaff');
+document.getElementById('tsIcon').innerHTML = appIcon('lock','big-ic');
+document.getElementById('tiIcon').innerHTML = appIcon('inbox','big-ic');
+const resetRepairDevice = initDeviceCascade('rBrand','rModelWrap','rModelSel','rDeviceOtherWrap','rDeviceOtherText','rDevice');
+const locationToggle = initToggleChips('rLocationChips','rLocation', value => {
+  const show = value === 'Outsourced';
+  document.getElementById('rGivenToWrap').style.display = show ? 'block' : 'none';
+  document.getElementById('rDueByWrap').style.display = show ? 'block' : 'none';
+  if(!show){ document.getElementById('rGivenTo').value=''; document.getElementById('rDueBy').value=''; }
+});
+const partsToggle = initToggleChips('rPartsChips','rPartsOrdered', value => {
+  const show = value === 'Yes';
+  document.getElementById('rOrderedFromWrap').style.display = show ? 'block' : 'none';
+  document.getElementById('rPartsCostWrap').style.display = show ? 'block' : 'none';
+  if(!show){ document.getElementById('rOrderedFrom').value=''; document.getElementById('rPartsCost').value=''; }
+});
+document.getElementById('bSortCode').addEventListener('input', function(){
+  const digits = this.value.replace(/\D/g,'').slice(0,6);
+  this.value = digits.replace(/(\d{2})(?=\d)/g,'$1-');
+});
+document.getElementById('bAccountNumber').addEventListener('input', function(){
+  this.value = this.value.replace(/\D/g,'').slice(0,8);
+});
+if(window.NT_STAFF){
+  document.body.classList.add('embedded');
+  fetch('/api/catalog').then(r => r.ok ? r.json() : null).then(c => c && mergeCatalogApp(c)).catch(() => {});
+  document.getElementById('bookingsBtn').style.display = 'block';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('menu').classList.add('active');
+  screenStack = ['menu'];
+}
+</script>
+</template>
+<script>
+const BR=["Apple","Samsung","Google","OnePlus","Huawei","Xiaomi","Sony"],TY={phone:"Phones",tablet:"Tablets",watch:"Watches",laptop:"Laptops"};
+const TLBL={Apple:{laptop:"MacBooks"}};
+const P3=[64,128,256,512,1024];const cp=a=>a.map(x=>x>=1024?"1TB":x+"GB");
+// brand,type,name,capacities,[cashoot,C&R mid,C&R low,BackMarket Fair] at smallest capacity (placeholders)
+const DD=[
+["Apple","phone","iPhone 17 Pro Max",[256, 512, 1024],[420, 400, 360, 900]],["Apple","phone","iPhone 17 Pro",[256, 512, 1024],[370, 350, 315, 800]],["Apple","phone","iPhone 17",[256, 512],[290, 275, 245, 640]],["Apple","phone","iPhone Air",[256, 512, 1024],[260, 245, 215, 600]],["Apple","phone","iPhone 16 Pro Max",[256, 512, 1024],[400, 325, 290, 760]],["Apple","phone","iPhone 16 Pro",[128, 256, 512, 1024],[300, 285, 255, 640]],["Apple","phone","iPhone 16 Plus",[128, 256, 512],null],["Apple","phone","iPhone 16",[128, 256, 512],[230, 218, 190, 500]],["Apple","phone","iPhone 16e",[128, 256, 512],null],["Apple","phone","iPhone 15 Pro Max",[256, 512, 1024],[290, 275, 245, 610]],["Apple","phone","iPhone 15 Pro",[128, 256, 512, 1024],null],["Apple","phone","iPhone 15 Plus",[128, 256, 512],null],["Apple","phone","iPhone 15",[128, 256, 512],[190, 180, 155, 420]],["Apple","phone","iPhone 14 Pro Max",[128, 256, 512, 1024],null],["Apple","phone","iPhone 14 Pro",[128, 256, 512, 1024],[210, 200, 175, 450]],["Apple","phone","iPhone 14 Plus",[128, 256, 512],null],["Apple","phone","iPhone 14",[128, 256, 512],null],["Apple","phone","iPhone 13 Pro Max",[128, 256, 512, 1024],null],["Apple","phone","iPhone 13 Pro",[128, 256, 512, 1024],null],["Apple","phone","iPhone 13",[128, 256, 512],[130, 122, 105, 300]],["Apple","phone","iPhone 13 mini",[128, 256, 512],null],["Apple","phone","iPhone 12 Pro Max",[128, 256, 512],null],["Apple","phone","iPhone 12 Pro",[128, 256, 512],null],["Apple","phone","iPhone 12",[64, 128, 256],null],["Apple","phone","iPhone 12 mini",[64, 128, 256],null],["Apple","phone","iPhone 11 Pro Max",[64, 256, 512],null],["Apple","phone","iPhone 11 Pro",[64, 256, 512],null],["Apple","phone","iPhone 11",[64, 128, 256],null],["Apple","phone","iPhone XS Max",[64, 256, 512],null],["Apple","phone","iPhone XS",[64, 256, 512],null],["Apple","phone","iPhone XR",[64, 128, 256],null],["Apple","phone","iPhone X",[64, 256],null],
+["Apple","tablet","iPad Pro 11in M4",[256,512,1024],[480,455,410,880]],["Apple","tablet","iPad Air 11in M2",[128,256,512],[290,275,245,520]],["Apple","tablet","iPad 10th gen",[64,256],[110,102,88,230]],["Apple","tablet","iPad mini 6",[64,256],[140,132,115,290]],
+["Apple","watch","Apple Watch Ultra 2",[64],[280,265,235,520]],["Apple","watch","Apple Watch Series 10",[64],[140,130,112,300]],["Apple","watch","Apple Watch Series 9",[64],[110,102,88,230]],["Apple","watch","Apple Watch SE 2",[32],[50,46,38,120]],
+["Apple","laptop","MacBook Air 13in M3",[256,512,1024],[480,455,410,880]],["Apple","laptop","MacBook Air 13in M2",[256,512,1024],[380,360,320,720]],["Apple","laptop","MacBook Air 13in M1",[256,512],[260,245,215,520]],["Apple","laptop","MacBook Pro 14in M3",[512,1024],[850,810,730,1450]],["Apple","laptop","MacBook Pro 16in M3 Pro",[512,1024],[1100,1050,950,1850]],
+["Samsung","phone","Galaxy S26",[256,512],[320,300,265,680]],["Samsung","phone","Galaxy S25 Ultra",[256,512,1024],[380,360,320,780]],["Samsung","phone","Galaxy S25",[128,256,512],[230,215,190,500]],["Samsung","phone","Galaxy S24 Ultra",[256,512,1024],[280,265,230,600]],["Samsung","phone","Galaxy S24",[128,256,512],[170,160,138,380]],["Samsung","phone","Galaxy Z Flip5",[256,512],[160,150,125,350]],["Samsung","phone","Galaxy A54",[128,256],[70,65,55,140]],
+["Samsung","tablet","Galaxy Tab S9 Ultra",[256,512,1024],[320,300,265,640]],["Samsung","tablet","Galaxy Tab S9",[128,256],[230,215,190,480]],["Samsung","tablet","Galaxy Tab S9 FE",[128,256],[110,102,88,250]],
+["Samsung","watch","Galaxy Watch Ultra",[64],[170,158,135,370]],["Samsung","watch","Galaxy Watch7",[32],[90,84,70,200]],["Samsung","watch","Galaxy Watch6",[16],[60,55,46,140]],
+["Samsung","laptop","Galaxy Book4 Pro",[512,1024],[420,395,350,800]],["Samsung","laptop","Galaxy Book3",[256,512],[250,235,205,520]],
+["Google","phone","Pixel 10 Pro",[128,256,512],[330,310,275,680]],["Google","phone","Pixel 10",[128,256],[240,225,198,520]],["Google","phone","Pixel 9 Pro",[128,256,512],[260,245,215,520]],["Google","phone","Pixel 9",[128,256],[190,178,155,400]],["Google","phone","Pixel 8 Pro",[128,256,512],[170,160,138,350]],["Google","phone","Pixel 8",[128,256],[120,112,95,260]],
+["Google","tablet","Pixel Tablet",[128,256],[110,102,88,260]],["Google","watch","Pixel Watch 3",[32],[110,102,88,250]],["Google","watch","Pixel Watch 2",[32],[70,65,55,160]],
+["Xiaomi","phone","Xiaomi 15 Ultra",[512,1024],[330,310,275,680]],["Xiaomi","phone","Xiaomi 15",[256,512],[200,188,165,440]],["Xiaomi","phone","Xiaomi 14 Ultra",[512,1024],[230,215,185,480]],["Xiaomi","phone","Xiaomi 14",[256,512],[150,140,118,340]],["Xiaomi","phone","Poco F6",[256,512],[80,75,62,200]],["Xiaomi","phone","Redmi Note 13 Pro",[128,256,512],[70,65,55,170]],
+["Xiaomi","tablet","Xiaomi Pad 6",[128,256],[80,74,62,200]],["Xiaomi","tablet","Redmi Pad Pro",[128,256],[70,65,55,180]],["Xiaomi","watch","Xiaomi Watch S3",[32],[25,22,18,70]],["Xiaomi","watch","Xiaomi Watch 2 Pro",[32],[40,36,30,110]],
+["Xiaomi","laptop","Xiaomi Book Pro 14",[512,1024],[230,215,185,500]],["Xiaomi","laptop","Xiaomi Book Air 13",[256,512],[150,140,120,350]],
+["Apple","phone","iPhone SE",[64,128,256],null],
+["Samsung","phone","Galaxy S23",[128,256,512],null],["Samsung","phone","Galaxy S22",[128,256],null],["Samsung","phone","Galaxy S21",[128,256],null],["Samsung","phone","Galaxy Note 20",[128,256,512],null],["Samsung","phone","Galaxy A34",[128,256],null],["Samsung","phone","Galaxy A15",[128,256],null],["Samsung","phone","Galaxy Z Fold",[256,512,1024],null],
+["Google","phone","Pixel 7 Pro",[128,256,512],null],["Google","phone","Pixel 7",[128,256],null],["Google","phone","Pixel 6 Pro",[128,256,512],null],["Google","phone","Pixel 6",[128,256],null],["Google","phone","Pixel Fold",[256,512],null],
+["OnePlus","phone","OnePlus 12",[256,512],null],["OnePlus","phone","OnePlus 11",[128,256,512],null],["OnePlus","phone","OnePlus 10",[128,256],null],["OnePlus","phone","OnePlus 9",[128,256],null],["OnePlus","phone","OnePlus Nord",[128,256],null],
+["Huawei","phone","P60",[256,512],null],["Huawei","phone","P50",[128,256,512],null],["Huawei","phone","P40",[128,256,512],null],["Huawei","phone","Mate 50",[128,256,512],null],["Huawei","phone","Mate 40",[128,256,512],null],
+["Xiaomi","phone","Mi 13",[128,256,512],null],["Xiaomi","phone","Mi 11",[128,256],null],["Xiaomi","phone","Redmi Note 12",[128,256],null],["Xiaomi","phone","Poco X5",[128,256],null],
+["Sony","phone","Xperia 1",[128,256,512],null],["Sony","phone","Xperia 5",[128,256],null],["Sony","phone","Xperia 10",[128,256],null]];
+const FX={spk:["Speaker/mic issue",null],btn:["Button fault",null],wet:["Water damage",null],sw:["Software issue",null]};
+const DP={phone:{ref:450,f:{screen:["Cracked screen",65,"scr"],unres:["Screen unresponsive",65,"scr"],back:["Back glass",40],camera:["Camera fault",50],port:["Charging port issue",25],spk:FX.spk,btn:FX.btn,wet:FX.wet,sw:FX.sw},bat:28},
+tablet:{ref:450,f:{screen:["Cracked screen",90,"scr"],unres:["Screen unresponsive",90,"scr"],port:["Charging port issue",30],camera:["Camera fault",35],spk:FX.spk,btn:FX.btn,wet:FX.wet,sw:FX.sw},bat:45},
+watch:{ref:220,f:{screen:["Cracked screen",60,"scr"],unres:["Screen unresponsive",60,"scr"],back:["Back glass",30],btn:FX.btn,wet:FX.wet,sw:FX.sw},bat:35},
+laptop:{ref:800,f:{screen:["Cracked screen",150,"scr"],unres:["Screen unresponsive",150,"scr"],keyboard:["Keyboard fault",90],trackpad:["Trackpad fault",50],port:["Charging port issue",40],spk:FX.spk,wet:FX.wet,sw:FX.sw},bat:70}};
+const DM={phone:200,tablet:150,watch:60,laptop:200};
+const COND=[["new","New","Sealed or unused. Perfect condition.",0,"new"],["excellent","Excellent","Like new or lightly scratched. Fully working.",0,"good"],["good","Good","A few light marks or scuffs. Fully working.",.06,"mid"],["fair","Fair","Deep scratches or dents. No cracks. Fully working.",.12,"used"],["poor","Poor","Cracked, broken or not working properly. You will choose what is damaged.",.15,"crack"]];
+const COLOURS=[["Black","#111111"],["White","#f4f4f4"],["Silver","#c9ccd3"],["Space Grey","#5b5e66"],["Gold","#d8bf8d"],["Blue","#4c7bd6"],["Green","#4f9a6b"],["Red","#d0384a"],["Purple","#8a63c7"],["Pink","#e9a3bd"],["Yellow","#ecd24f"],["Graphite","#41434a"],["Other","conic-gradient(#d0384a,#ecd24f,#4f9a6b,#4c7bd6,#8a63c7,#d0384a)"]];
+const BAT=[["hi","90% or more","Barely used",0],["mid","80% to 89%","Normal wear",.04],["lo","Under 80%","Needs a new battery",null]];
+const cl=o=>JSON.parse(JSON.stringify(o));
+let dev=cl(DD),parts=cl(DP),marg=cl(DM),UPL=25;
+const HOT=/iPhone (17|Air|16|15 Pro Max)|Galaxy S2[56]|Pixel 10/;
+const isHot=d=>(d[6]===undefined||d[6]===null)?HOT.test(d[2]):d[6];
+function applyOv(s){UPL=s.upl||25;dev.forEach(d=>{const o=s.ov&&s.ov[d[2]];if(o){if(o[0])d[5]=o[0];if(o[1]!==null&&o[1]!==undefined)d[6]=o[1]}})}
+const getOv=()=>{const ov={};dev.forEach(d=>{if(d[5]||(d[6]!==undefined&&d[6]!==null))ov[d[2]]=[d[5]||null,d[6]===undefined?null:d[6]]});return{ov,upl:UPL}};
+let KEY="",pt,tab="a",iv;try{KEY=sessionStorage.getItem("sk")||""}catch(e){}
+const sv=()=>{if(!STAFF||!KEY)return;clearTimeout(pt);pt=setTimeout(()=>fetch("/api/prices",{method:"POST",headers:{"content-type":"application/json","x-staff-key":KEY},body:JSON.stringify(getOv())}).catch(()=>{}),800)};
+const $=i=>document.getElementById(i),g=n=>"£"+Math.round(n).toLocaleString("en-GB");
+let step=1,brand="",type="",mi=-1,ci=0,cond="excellent",colr="",bat="hi",faults=[],strat="best";
+/* ---- illustrations ---- */
+const DIM={phone:[70,140,12],tablet:[120,160,10],watch:[64,78,18],laptop:[150,96,6]};
+function front(t,c,col){const[w,h,r]=DIM[t],W=w+16,H=h+(t==="laptop"?18:t==="watch"?60:16),x=8,y=t==="watch"?30:8;
+let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${c} condition example">`;
+if(t==="watch")s+=`<rect x="${x+14}" y="0" width="${w-28}" height="${y+4}" rx="6" fill="var(--dev)"/><rect x="${x+14}" y="${y+h-4}" width="${w-28}" height="30" rx="6" fill="var(--dev)"/>`;
+s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${col}"/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="${Math.max(r-4,3)}" fill="var(--scr)"/>`;
+if(t==="laptop")s+=`<path d="M0 ${H-8}h${W}l-6 8h-${W-12}z" fill="${col}"/>`;
+const L=(a,b,c2,d,o=.5,sw=.8)=>`<line x1="${x+a}" y1="${y+b}" x2="${x+c2}" y2="${y+d}" stroke="#fff" stroke-opacity="${o}" stroke-width="${sw}"/>`;
+if(c==="new")s+=`<path d="M${x+5} ${y+5}h${w*.5}l-${w*.3} ${h*.5}h-${w*.2}z" fill="#fff" fill-opacity=".08"/>`;
+if(c==="good")s+=L(w*.3,h*.2,w*.55,h*.28,.25)+L(w*.2,h*.6,w*.4,h*.55,.2);
+if(c==="mid")s+=L(w*.25,h*.25,w*.6,h*.33,.3)+L(w*.2,h*.62,w*.5,h*.55,.28)+L(w*.5,h*.8,w*.8,h*.7,.3);
+if(c==="used"){s+=L(w*.2,h*.2,w*.7,h*.35,.4)+L(w*.15,h*.5,w*.6,h*.4,.35)+L(w*.4,h*.8,w*.85,h*.62,.4)+L(w*.1,h*.75,w*.5,h*.9,.3)+`<rect x="${x-1}" y="${y+h*.3}" width="3" height="10" rx="1" fill="var(--bg)"/>`}
+if(c==="crack"){const p=[[w*.7,3],[w*.6,h*.2],[w*.5,h*.28],[w*.58,h*.45],[w*.4,h*.6],[w*.45,h*.8]];s+=`<polyline points="${p.map(q=>(x+q[0])+","+(y+q[1])).join(" ")}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>`+L(w*.5,h*.28,w*.2,h*.22,.7,.8)+L(w*.58,h*.45,w*.9,h*.52,.7,.8)+L(w*.4,h*.6,w*.15,h*.7,.6,.7)}
+if(c==="fault")s+=[.2,.35,.5,.65,.8].map(f=>L(w*f,5,w*f,h-5,.18,2)).join("")+`<rect x="${x+w*.3}" y="${y+h*.5}" width="3" height="3" fill="#f66"/>`;
+return s+"</svg>"}
+function pcol(b,n,t){
+ if(b==="Apple"){if(t==="laptop")return /Pro/.test(n)?"#3b3d42":"#c6c9d0";if(t==="watch")return /Ultra/.test(n)?"#c9ccd3":"#8d9099";if(t==="tablet")return "#c9ccd3";
+  if(/17 Pro/.test(n))return "#d9783a";if(/Air/.test(n))return "#dfe2e8";if(/Pro/.test(n))return "#8f8a84";if(/17$/.test(n))return "#a9bddb";if(/16$/.test(n))return "#e6a9c2";return "#4b5362"}
+ if(b==="Samsung")return /S26/.test(n)?"#24262c":/Ultra/.test(n)?"#7d8794":"#6f7a99";
+ return b==="Google"?"#8fa89a":"#c9bba9"}
+function lap(c,b){return `<svg viewBox="0 0 170 116" width="170" height="116" role="img" aria-label="Laptop"><rect x="22" y="8" width="126" height="82" rx="7" fill="${c}"/><rect x="28" y="14" width="114" height="70" rx="3" fill="var(--scr)"/><ellipse cx="85" cy="60" rx="40" ry="16" fill="#fff" fill-opacity=".08"/>${b==="Apple"?'<rect x="76" y="14" width="18" height="5" rx="2.5" fill="'+c+'"/>':''}<path d="M6 94h158l-8 14H14z" fill="${c}"/><rect x="68" y="94" width="34" height="4" rx="2" fill="#000" fill-opacity=".2"/></svg>`}
+function wat(c,b,n){const ap=b==="Apple",ul=/Ultra/.test(n);
+ let s=`<svg viewBox="0 0 80 130" width="80" height="130" role="img" aria-label="${n}"><rect x="22" y="0" width="36" height="40" rx="8" fill="#3a3a3d"/><rect x="22" y="90" width="36" height="40" rx="8" fill="#3a3a3d"/>`;
+ s+=ap?`<rect x="12" y="32" width="56" height="66" rx="${ul?12:18}" fill="${c}"/><rect x="17" y="37" width="46" height="56" rx="${ul?8:14}" fill="var(--scr)"/>${ul?'<rect x="68" y="58" width="5" height="14" rx="2" fill="#ff7a1a"/>':'<rect x="68" y="52" width="5" height="12" rx="2" fill="'+c+'"/>'}`:`<circle cx="40" cy="65" r="31" fill="${c}"/><circle cx="40" cy="65" r="26" fill="var(--scr)"/><rect x="69" y="58" width="5" height="12" rx="2" fill="${c}"/>`;
+ return s+`<line x1="40" y1="65" x2="40" y2="49" stroke="#fff" stroke-width="2"/><line x1="40" y1="65" x2="52" y2="71" stroke="#fff" stroke-width="2"/></svg>`}
+function back(t,b,n,col){
+ const c=pcol(b,n,t);if(t==="laptop")return lap(c,b);if(t==="watch")return wat(c,b,n);
+ const[w,h,r]=DIM[t],x=8,y=8,W=w+16,H=h+16;
+ const L=(cx,cy,rr)=>`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#15161a" stroke="#fff" stroke-opacity=".35"/>`;
+ const B=(bx,by,bw,bh,rx,f="#fff",o=".22")=>`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${rx}" fill="${f}" fill-opacity="${o}"/>`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${n}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+ if(t==="tablet"){const pro=/Pro/.test(n);
+  s+=b==="Apple"||b==="Xiaomi"?B(x+6,y+6,30,30,9)+L(x+15,y+15,5)+(pro?L(x+27,y+15,5):"")+(pro?L(x+21,y+28,4):""):L(x+w/2,y+10,4)}
+ else if(b==="Apple"){
+  if(/XR|16e/.test(n))s+=L(x+18,y+16,7);
+  else if(/X$|XS/.test(n))s+=B(x+6,y+6,24,38,11)+L(x+18,y+17,6)+L(x+18,y+32,6);
+  else if(/17 Pro/.test(n))s+=B(x+4,y+10,w-8,34,10)+L(x+17,y+27,7)+L(x+35,y+27,7)+L(x+53,y+27,7);
+  else if(/Air/.test(n))s+=B(x+4,y+10,w-8,26,10)+L(x+20,y+23,7);
+  else if(/Pro/.test(n))s+=B(x+6,y+6,36,36,9)+L(x+16,y+16,6)+L(x+31,y+16,6)+L(x+23,y+30,6);
+  else if(/17$/.test(n))s+=B(x+4,y+10,w-8,26,10)+L(x+20,y+23,7)+L(x+36,y+23,7);
+  else if(/16( Plus)?$/.test(n))s+=B(x+6,y+6,24,38,11)+L(x+18,y+17,6)+L(x+18,y+32,6);
+  else s+=B(x+6,y+6,36,36,9)+L(x+16,y+16,6)+L(x+31,y+31,6)}
+ else if(b==="Samsung"){
+  if(/Flip/.test(n))s+=`<line x1="${x}" y1="${y+h/2}" x2="${x+w}" y2="${y+h/2}" stroke="#000" stroke-opacity=".25"/>`+B(x+6,y+6,26,20,6,"#15161a",".85")+L(x+14,y+16,4)+L(x+24,y+16,4);
+  else{s+=L(x+18,y+16,6)+L(x+18,y+34,6)+L(x+18,y+52,6);if(/Ultra/.test(n))s+=L(x+18,y+70,6)}}
+ else if(b==="Google")s+=B(x,y+h*.2,w,24,0,"#15161a",".85")+L(x+w*.28,y+h*.2+12,6)+L(x+w*.5,y+h*.2+12,6)+(/Pro/.test(n)?L(x+w*.72,y+h*.2+12,6):"");
+ else{if(/Ultra/.test(n))s+=L(x+32,y+32,25)+L(x+24,y+24,6)+L(x+40,y+24,6)+L(x+32,y+40,6);else s+=B(x+6,y+6,38,38,14,"#15161a",".85")+L(x+17,y+17,6)+L(x+33,y+17,6)+L(x+17,y+33,6)}
+ return s+"</svg>"}
+const COLS={Apple:"#b7b9c4",Samsung:"#aab4c8",Google:"#a9b9b0",OnePlus:"#b9a9a9",Huawei:"#c8b0b4",Xiaomi:"#bfb2a8",Sony:"#a9aab9"};
+/* ---- UI ---- */
+const tl=(b,t)=>(TLBL[b]&&TLBL[b][t])||TY[t];
+const chk=(o,on,extra="")=>`<button class="opt" role="radio" aria-checked="${on}" ${extra}>${o}</button>`;
+function heads(){["Brand","Type","Your device"].forEach;$("steps").innerHTML=["1  Brand","2  Type","3  Your device"].map((x,i)=>`<div class="${i+1===step?"on":i+1<step?"done":""}">${x}</div>`).join("")}
+function render(){
+ document.querySelector(".brand span").textContent=(MODE==="repair"&&!STAFF)?"Book a repair":"Trade-in valuer";
+ const adminOn=STAFF&&KEY&&tab==="a";$("adminHost").hidden=!adminOn;$("view").hidden=adminOn;if(!KEY)unmountAdmin();if(!STAFF)$("sb").innerHTML="";
+ if(STAFF){$("sb").innerHTML=KEY?'<div class="sbar"><button class="ed" data-tab="v">Valuer</button><button class="ed" data-tab="i">Inbox</button><button class="ed" data-tab="a">Admin</button><button class="ed" data-tab="d">Data</button><button class="ed" id="lo">Log out</button></div>':"";
+  document.querySelectorAll("[data-tab]").forEach(e=>e.onclick=()=>{tab=e.dataset.tab;clearInterval(iv);render()});
+  if($("lo"))$("lo").onclick=()=>{KEY="";try{sessionStorage.removeItem("sk")}catch(e){}clearInterval(iv);STAFF=false;showFront("doors");render()};
+  if(!KEY)return login();if(tab==="d")return dataView();if(tab==="a")return adminView();if(tab==="i")return inboxView()}
+ if(MODE==="repair")return repairRender();
+ heads();
+ if(step===1){$("view").innerHTML=`<h2>Who made your device?</h2><p class="h">Pick the brand to start.</p><div class="grid">${BR.map(b=>chk(`<div class="lg">${logo(b)}</div><strong style="font-size:1.1rem">${b}</strong>`,brand===b,`data-b="${b}"`)).join("")}</div>`;
+  document.querySelectorAll("[data-b]").forEach(e=>e.onclick=()=>{brand=e.dataset.b;step=2;render()})}
+ else if(step===2){$("view").innerHTML=`<button class="back" id="bk">‹ Brands</button><h2>What are you trading in?</h2><p class="h">${brand}</p><div class="grid">${Object.keys(TY).map(t=>{const has=dev.some(d=>d[0]===brand&&d[1]===t);return `<button class="opt t" role="radio" aria-checked="false" data-t="${t}" ${has?"":"disabled"}>${has?back(t==="laptop"?"laptop":t,brand,"x",COLS[brand]).replace('width="','data-w="').replace(/height="\d+"/,""):""}<strong>${tl(brand,t)}</strong>${has?"":"<small>Not available</small>"}</button>`}).join("")}</div>`;
+  $("bk").onclick=()=>{step=1;render()};document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>{type=e.dataset.t;resetAns();step=3;render()})}
+ else s3()}
+let sl="model",editing=false;
+const needF=()=>cond==="poor";
+const order=()=>["model","storage","colour","cond",...(needF()?["faults"]:[]),"bat","sum"];
+function go(to){sl=to;s3()}
+function next(from){
+ if(editing){if(from==="model")return go("storage");if(from==="cond"&&needF())return go("faults");editing=false;return go("sum")}
+ const o=order();go(o[o.indexOf(from)+1])}
+function prev(){if(editing){editing=false;return go("sum")}const o=order(),i=o.indexOf(sl);if(i<=0){step=2;render()}else go(o[i-1])}
+function s3(){
+ const L=dev.map((d,i)=>[d,i]).filter(([d])=>d[0]===brand&&d[1]===type),P=parts[type],d=mi>=0?dev[mi]:null;
+ const T={model:"Choose your "+(type==="laptop"?"model":TY[type].toLowerCase().slice(0,-1)),storage:"How much storage?",colour:"What colour is it?",cond:"What condition is it in?",faults:"What is cracked or not working?",bat:"What is the battery health?"};
+ const H={model:brand+" "+tl(brand,type).toLowerCase(),storage:d&&(d[2]+(specLine(d)?" · "+specLine(d):"")),colour:"Pick the closest match.",cond:"Match the picture to your device.",faults:"Select all that apply.",bat:brand==="Apple"?"Settings › Battery › Battery Health.":"Check your device's battery settings."};
+ let body="";
+ if(sl==="model")body=`<div class="grid">${L.map(([m,i])=>chk(`${back(type,brand,m[2],COLS[brand])}<strong>${m[2]}</strong>`,i===mi,`data-m="${i}"`)).join("")}</div>`;
+ if(sl==="storage")body=`<div class="pills">${cp(d[3]).map((c,i)=>chk(ico("chip")+c,i===ci,`data-c="${i}"`)).join("")}</div>`;
+ if(sl==="colour")body=`<div class="grid sw">${colourList(d).map(([n,h])=>chk(`<span class="swatch" style="background:${h}"></span><strong>${esc(n)}</strong>`,colr===n,`data-col="${esc(n)}"`)).join("")}</div>`;
+ if(sl==="cond")body=`<div class="grid">${COND.map(c=>chk(`${front(type,c[4],COLS[brand])}<strong>${c[1]}</strong><small>${c[2]}</small>`,cond===c[0],`data-k="${c[0]}"`)).join("")}</div>`;
+ if(sl==="faults")body=`<div class="grid">${Object.entries(P.f).map(([k,v])=>`<button class="opt" role="checkbox" aria-checked="${faults.includes(k)}" data-f="${k}">${ico(FIC[k]||"tool","big-ic")}<strong>${v[0]}</strong>${v[1]===null?"<small>Quoted after inspection</small>":""}</button>`).join("")}</div><button class="go" id="cont">Continue</button>`;
+ if(sl==="bat")body=`<div class="grid">${BAT.map(b=>chk(`${ico(BIC[b[0]],"big-ic")}<strong>${b[1]}</strong><small>${b[2]}</small>`,bat===b[0],`data-bt="${b[0]}"`)).join("")}</div>`;
+ if(sl==="sum"){sumView();return}
+ const o=order(),i=o.indexOf(sl);
+ $("view").innerHTML=`<div class="slide"><button class="back" id="bk">‹ Back</button>${editing?`<span class="tag">Editing</span>`:`<p class="h">Question ${i+1} of ${o.length-1}</p><div class="bar"><i style="width:${(i+1)/(o.length-1)*100}%"></i></div>`}<h2>${ico(ICN[sl])}${T[sl]}</h2><p class="h">${H[sl]}</p>${body}</div>`;
+ $("bk").onclick=prev;
+ const on=(q,f)=>document.querySelectorAll(q).forEach(e=>e.onclick=()=>f(e));
+ on("[data-m]",e=>{mi=+e.dataset.m;ci=0;loadSpec(dev[mi]);next("model")});on("[data-c]",e=>{ci=+e.dataset.c;next("storage")});
+ on("[data-k]",e=>{cond=e.dataset.k;faults=[];next("cond")});on("[data-col]",e=>{colr=e.dataset.col;next("colour")});on("[data-bt]",e=>{bat=e.dataset.bt;next("bat")});
+ on("[data-f]",e=>{const k=e.dataset.f;faults=faults.includes(k)?faults.filter(x=>x!==k):[...faults,k];e.setAttribute("aria-checked",faults.includes(k))});
+ if($("cont"))$("cont").onclick=()=>next("faults")}
+let STAFF=location.hash==="#staff";const WA="447427227777";
+const IC={phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',battery:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10v4M7 10v4M11 10v4"/>',send:'<path d="M4 12l16-8-6 16-3-7z"/>',wa:'<path d="M3 21l1.5-4.5A9 9 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>'};
+Object.assign(IC,{palette:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2.5 1.5-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+tool:'<path d="M14 6a4 4 0 005 5l-9 9a2 2 0 01-3-3z"/>',
+screen:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M13 2l-2 6 3 3-2 5"/>',
+unres:'<path d="M7 3l11 7-5 1.5L11 17z"/><path d="M3 13a9 9 0 004 6"/>',
+back:'<rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="10" cy="7" r="2"/><path d="M8 17h8"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+port:'<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 01-12 0z"/><path d="M12 17v4"/>',
+spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+btn:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+wet:'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',
+sw:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+trackpad:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 15h16M12 15v4"/>',
+bat3:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10v4M7 10v4M11 10v4M15 10v4"/>',
+bat2:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10v4M7 10v4M11 10v4"/>',
+bat1:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10v4M7 10v4"/>'});
+const FIC={screen:"screen",unres:"unres",back:"back",camera:"camera",port:"port",spk:"spk",btn:"btn",wet:"wet",sw:"sw",keyboard:"keyboard",trackpad:"trackpad"};
+const BIC={hi:"bat3",mid:"bat2",lo:"bat1"};
+const ICN={model:"phone",storage:"chip",colour:"palette",cond:"shield",faults:"tool",bat:"battery"};
+const ico=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+function logo(b){
+ const g={Apple:'<svg viewBox="0 0 40 48" height="30" aria-hidden="true"><path fill="currentColor" d="M20 15c-3-2-9-3-12 3-3 6 0 17 4 21 2 2 4 1 8 0 4 1 6 2 8 0 4-4 7-12 5-17-2-4-7-5-9-3z"/><path fill="currentColor" d="M22 12c0-4 2-8 6-9 0 4-2 8-6 9z"/></svg>',Samsung:"S",Google:"G",OnePlus:"1+",Huawei:"Hw",Xiaomi:"mi",Sony:"So"}[b];
+ return `<span class="bi" aria-hidden="true">${g}</span>`}
+function getPr(d,i){return(d[5]&&d[5][i])||(d[4]?d[4].map(v=>v*(1+.12*i)):null)}
+const okPr=p=>p&&(p[0]>0||p[1]>0);
+function imp(txt){let n=0;txt.split(/\n/).forEach(l=>{const c=l.split(",").map(x=>x.trim());if(c.length<3)return;const m=dev.find(x=>x[2].toLowerCase()===c[0].toLowerCase());if(!m)return;const q=/tb/i.test(c[1])?parseFloat(c[1])*1024:parseFloat(c[1]);const i=m[3].indexOf(q);if(i<0)return;const cur=getPr(m,i)||[0,0,0,0],a=[0,1,2,3].map(k=>c[k+2]!==undefined&&c[k+2]!==""?+c[k+2]:cur[k]);m[5]=m[5]||{};m[5][i]=a;n++});sv();return n}
+function resetAns(){mi=-1;ci=0;cond="excellent";colr="";bat="hi";faults=[];sl="model";editing=false}
+let lastOffer=0;
+function details(){const d=dev[mi],P=parts[type],cd=COND.find(c=>c[0]===cond),b=BAT.find(x=>x[0]===bat);return{brand,type,model:d[2],capacity:cp(d[3])[ci],colour:colr,condition:cd[1],faults:needF()?faults.map(k=>P.f[k][0]):[],battery:b[1],year:specYear(d),specs:specObj(d)}}
+function desc(){const d=dev[mi],cd=COND.find(c=>c[0]===cond),b=BAT.find(x=>x[0]===bat),P=parts[type],nm=$("nm")&&$("nm").value.trim();
+ return (nm?"Name: "+nm+"\n":"")+"Device: "+brand+" "+d[2]+" "+cp(d[3])[ci]+(colr?"\nColour: "+colr:"")+"\nCondition: "+cd[1]+(needF()&&faults.length?" ("+faults.map(k=>P.f[k][0]).join(", ")+")":"")+"\nBattery health: "+b[1]}
+const wl=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+function links(){if(!$("acc"))return;const co=+$("co").value;$("cnt").classList.toggle("dis",!(co>0));$("cbox").classList.toggle("ready",co>0);$("acc").classList.toggle("off",co>0)}
+async function send(kind){
+ const err=$("err");err.hidden=true;const ph=$("ph").value;
+ if(ph.replace(/\D/g,"").length<10){err.textContent="Please enter your WhatsApp number so we can reply.";err.hidden=false;$("ph").focus();return}
+ const co=+$("co").value;if(kind==="counter"&&!(co>0)){err.textContent="Enter the price you'd like first.";err.hidden=false;$("co").focus();return}
+ const d=dev[mi],bt=[$("acc"),$("cnt"),$("enq")];bt.forEach(x=>x&&(x.disabled=true));
+ try{const r=await fetch("/api/submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kind,name:$("nm").value,phone:ph,website:$("hp").value,model:brand+" "+d[2]+" "+cp(d[3])[ci],desc:desc(),details:details(),offer:$("ao").hidden?0:lastOffer,counter:co})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||"fail")}
+  $("act").innerHTML='<div class="done"><div class="tick">✓</div><h3 style="margin:0 0 6px">Sent. We\'ll message you shortly</h3><p class="h" style="margin:0">We\'ll reply on WhatsApp to the number you gave us.</p></div>'}
+ catch(e){bt.forEach(x=>x&&(x.disabled=false));err.innerHTML=(e.message&&e.message!=="fail"?esc(e.message)+". ":"")+'Couldn\'t send that. Please try again, or <a href="'+wl("Hi Nano Tech, "+(kind==="accept"?"I accept the offer of £"+lastOffer:kind==="counter"?"my counter offer is £"+co:"can you give me a price?")+"\n"+desc())+'" target="_blank" rel="noopener">message us on WhatsApp</a>.';err.hidden=false}}
+function sumView(){
+ const d=dev[mi],cd=COND.find(c=>c[0]===cond),b=BAT.find(x=>x[0]===bat),P=parts[type];
+ const ans=[["model","Model",d[2],"phone"],["storage","Storage",cp(d[3])[ci],"chip"],["colour","Colour",colr,"palette"],["cond","Condition",cd[1]+(needF()&&faults.length?" – "+faults.map(k=>P.f[k][0]).join(", "):""),"shield"],["bat","Battery health",b[1],"battery"]];
+ $("view").innerHTML=`<div class="slide"><button class="back" id="bk">‹ Back</button><h2>Your offer</h2><div class="panel" id="ob"></div>
+ <div class="panel" id="act" style="margin-top:12px"><input id="nm" class="pin" placeholder="Your name" aria-label="Your name"><input id="ph" class="pin" type="tel" inputmode="tel" placeholder="Your WhatsApp number" aria-label="Your WhatsApp number" required><input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div id="err" class="note w" hidden></div>
+ <div id="ao"><div class="duo"><button class="pill solid" id="acc">Accept offer</button><div class="pill ctr" id="cbox"><span>£</span><input id="co" type="number" min="0" inputmode="decimal" placeholder="Your price" aria-label="Your price in pounds"><button id="cnt" class="sendb dis" aria-label="Send counter offer">${ico("send")}</button></div></div>
+ <p class="h" style="margin:10px 0 0">Accept, or enter your own price. We'll message you on WhatsApp. We only use your number to reply about this trade-in.</p></div>
+ <div id="ae"><button class="pill solid wide" id="enq">Send enquiry</button></div></div>
+ <h3>Your answers</h3><p class="h">Something wrong? Change just that answer.</p>${ans.map(a=>`<div class="ans"><div><small>${ico(a[3])}${a[1]}</small><br><strong>${a[2]}</strong></div><button class="ed" data-e="${a[0]}">Edit</button></div>`).join("")}
+ ${STAFF?`<details open><summary>Staff: prices</summary><p class="h">Prices are for the smallest storage unless you paste a size.</p>
+ <select id="st"><option value="best">Best price (highest of all)</option><option value="cash">Cashoot price</option><option value="mid">Compare and Recycle middle</option><option value="low">Compare and Recycle bottom</option><option value="avg">Average of Cashoot and C&amp;R middle</option></select>
+ <div style="overflow-x:auto"><table><tr><th>Cashoot</th><th>C&amp;R mid</th><th>C&amp;R low</th><th>BM Fair</th></tr><tr>${[0,1,2,3].map(k=>`<td><input type="number" data-p="${k}" value="${Math.round((getPr(d,ci)||[0,0,0,0])[k])}"></td>`).join("")}</tr></table></div>
+ <p><label><input type="checkbox" id="hot" ${isHot(d)?"checked":""}> Hot seller</label> &nbsp; Extra over Cashoot £ <input class="m" type="number" id="up" value="${UPL}"></p>
+ <p class="h">Paste real prices: model, storage, Cashoot, C&amp;R mid, C&amp;R low, BM Fair.</p><textarea id="it" rows="4" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)" placeholder="iPhone 16 Pro Max, 256GB, 400, 380, 340, 760"></textarea><button class="ed" id="imp">Apply prices</button> <span id="im"></span></details>`:""}
+ <button class="go alt" id="re" style="margin-top:24px">Value another device</button></div>`;
+ $("bk").onclick=()=>{const o=order();go(o[o.length-2])};
+ document.querySelectorAll("[data-e]").forEach(e=>e.onclick=()=>{editing=true;go(e.dataset.e)});
+ $("nm").oninput=links;$("co").oninput=links;$("acc").onclick=()=>send("accept");$("cnt").onclick=()=>send("counter");$("enq").onclick=()=>send("enquiry");
+ if(STAFF){$("st").value=strat;$("st").onchange=e=>{strat=e.target.value;calc()};
+  document.querySelectorAll("[data-p]").forEach(e=>e.oninput=()=>{d[5]=d[5]||{};const a=d[5][ci]||(getPr(d,ci)||[0,0,0,0]).slice();a[+e.dataset.p]=+e.value||0;d[5][ci]=a;calc()});
+  $("hot").onchange=e=>{d[6]=e.target.checked;calc()};$("up").oninput=e=>{UPL=+e.target.value||0;calc()};
+  $("imp").onclick=()=>{const n=imp($("it").value);$("im").textContent=n+" prices updated";calc()}}
+ $("re").onclick=()=>{step=1;brand="";type="";resetAns();render()};calc()}
+function calc(){
+ const d=dev[mi],P=parts[type],pr=getPr(d,ci),cd=COND.find(c=>c[0]===cond),b=BAT.find(x=>x[0]===bat);
+ const hero=`<div class="hero">${back(type,brand,d[2],COLS[brand])}<div><strong>${d[2]}</strong><br><small style="color:var(--mute)">${cp(d[3])[ci]} · ${cd[1]} · battery ${b[1].toLowerCase()}</small>${specLine(d)?`<br><small style="color:var(--mute)">${esc(specLine(d))}</small>`:""}</div></div>`;
+ if(!okPr(pr)){$("ob").innerHTML=hero+`<div class="offer" style="font-size:1.7rem">Price on request</div><p class="h">We don't have an instant price for this one. Send us the details on WhatsApp and we'll reply with our best offer.</p>`;
+  $("ao").hidden=true;$("ae").hidden=false;links();return}
+ if(needF()&&faults.some(k=>P.f[k][1]===null)){$("ob").innerHTML=hero+`<div class="offer" style="font-size:1.7rem">Price on request</div><p class="h">A fault you picked needs an inspection before we can price it. Send us the details and we'll reply with our best offer.</p>`;$("ao").hidden=true;$("ae").hidden=false;links();return}
+ $("ao").hidden=false;$("ae").hidden=true;
+ const base={cash:pr[0],mid:pr[1],low:pr[2],avg:(pr[0]+pr[1])/2,best:Math.max(pr[0],pr[1],pr[2])}[strat]||Math.max(pr[0],pr[1],pr[2]),bm=pr[3];
+ const cut=base*cd[3],sc=Math.min(1.8,Math.max(.6,bm/P.ref));
+ const seen={},fl=[];(needF()?faults:[]).forEach(k=>{const f=P.f[k];if(f[1]===null)return;const key=f[2]||k;if(seen[key])return;seen[key]=1;fl.push([f[0]+" part",f[1]*sc])});
+ let bc=0,bl="";if(b[3]===null){bc=P.bat*sc;bl="New battery"}else if(b[3]>0){bc=base*b[3];bl="Battery wear"}
+ const pc=fl.reduce((s,x)=>s+x[1],0),hot=isHot(d);
+ let o=base-cut-bc-pc;if(hot)o=Math.max(o,pr[0]-cut-bc-pc+UPL);o=Math.max(0,Math.floor(o/5)*5);lastOffer=o;const m=bm-o;
+ let rows=[["Market buy-back price",g(base)],cut?["Condition ("+cd[1]+")","−"+g(cut)]:null,bc?[bl,"−"+g(bc)]:null,...fl.map(x=>[x[0],"−"+g(x[1])]),["Back Market Fair resale",g(bm)],["Your margin",g(m)]].filter(Boolean);
+ if(!STAFF)rows=rows.filter(r=>r[1][0]==="−");
+ let n=STAFF?`<div class="note">${hot?"Hot seller: priced "+g(UPL)+" above Cashoot. ":"Best price across Cashoot and Compare and Recycle. "}Resale margin ${g(m)}.</div>`:"";
+ if(pc||b[3]===null)n+=`<div class="note w">${STAFF?"Repair costs deducted. Resale assumes the device is repaired.":"Includes the cost of repairs needed."}</div>`;
+ $("ob").innerHTML=hero+`<div class="offer">${o>0?g(o):"No offer"}</div>${rows.length&&!STAFF?'<p class="h" style="margin:0 0 4px">Deductions already included:</p>':""}${rows.map(r=>`<div class="row"><span>${r[0]}</span><span class="${r[1][0]==="−"?"neg":""}">${r[1]}</span></div>`).join("")}${n}`;
+ if(o<=0){$("ao").hidden=true;$("ae").hidden=false}
+ links();sv()}
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---- admin panel: the shop app lives inside this same page (staff only) ---- */
+let adminFrame=null;
+function adminSrc(){
+ const cfg=JSON.stringify({origin:location.origin,key:KEY}).replace(/</g,"\\u003c");
+ return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><title>Nano Tech admin</title></head><body><script>window.NT_STAFF='+cfg+';<\/script>'+$("adminApp").innerHTML+'</body></html>'}
+function sizeAdmin(){if(adminFrame&&!$("adminHost").hidden){adminFrame.style.height=Math.max(480,window.innerHeight-adminFrame.getBoundingClientRect().top-12)+"px"}}
+function mountAdmin(){
+ if(!adminFrame){adminFrame=document.createElement("iframe");adminFrame.title="Nano Tech admin panel";adminFrame.setAttribute("allow","web-share; clipboard-write");adminFrame.srcdoc=adminSrc();$("adminHost").appendChild(adminFrame)}
+ sizeAdmin();setTimeout(sizeAdmin,80)}
+function unmountAdmin(){if(adminFrame){adminFrame.remove();adminFrame=null}}
+function adminView(){$("steps").innerHTML="";clearInterval(iv);mountAdmin()}
+addEventListener("resize",sizeAdmin);
+function login(){$("steps").innerHTML="";$("view").innerHTML='<div class="panel" style="max-width:380px;margin:0 auto"><h2>Staff login</h2><input id="pw" class="pin" type="password" placeholder="Password" autocomplete="current-password"><div id="le" class="note w" hidden>Wrong password.</div><button class="go" id="lg" style="width:100%;margin:0">Log in</button></div>';
+ const go=async()=>{const p=$("pw").value;const r=await fetch("/api/inbox",{headers:{"x-staff-key":p}}).catch(()=>null);if(r&&r.ok){KEY=p;try{sessionStorage.setItem("sk",p)}catch(e){}render()}else $("le").hidden=false};
+ $("lg").onclick=go;$("pw").onkeydown=e=>{if(e.key==="Enter")go()}}
+const KIND={accept:"Accepted",counter:"Counter offer",enquiry:"Enquiry",repair:"Repair booking"};
+function reply(r){const n=r.name?" "+r.name.split(" ")[0]:"";
+ const t=r.kind==="accept"?`Hi${n}, thanks for accepting our offer of £${r.offer} for your ${r.model}. Here's what happens next: `:r.kind==="counter"?`Hi${n}, thanks for your offer of £${r.counter} for your ${r.model}. `:r.kind==="repair"?`Hi${n}, thanks for booking a repair for your ${r.model}. Here's what happens next: `:`Hi${n}, thanks for your enquiry about your ${r.model}. `;
+ return"https://wa.me/"+r.phone+"?text="+encodeURIComponent(t)}
+function drawInbox(L){
+ const open=L.filter(r=>!r.done),dn=L.filter(r=>r.done);
+ const card=r=>`<div class="req ${r.done?"dn":""}"><div class="rh"><span class="kind">${KIND[r.kind]}</span><small>${new Date(r.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div><div style="margin-top:6px"><strong>${esc(r.name||"No name")}</strong> · +${esc(r.phone)}</div><div>${esc(r.model)}</div><pre>${esc(r.desc)}</pre><div><strong>${r.kind==="counter"?"Wants £"+r.counter+" (our offer £"+r.offer+")":r.kind==="accept"?"Accepted £"+r.offer:r.kind==="repair"?"Needs a quote and a time":"Needs a price"}</strong></div><div class="acts"><a class="pill solid" href="${reply(r)}" target="_blank" rel="noopener">Reply on WhatsApp</a><button class="pill" data-d="${r.id}" data-v="${r.done?0:1}">${r.done?"Reopen":"Mark done"}</button></div></div>`;
+ $("view").innerHTML=`<h2>Requests (${open.length} open)</h2>${open.map(card).join("")||'<p class="h">Nothing waiting.</p>'}${dn.length?"<h3>Done</h3>"+dn.slice(0,30).map(card).join(""):""}`;
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await fetch("/api/inbox",{method:"POST",headers:{"content-type":"application/json","x-staff-key":KEY},body:JSON.stringify({id:b.dataset.d,done:b.dataset.v==="1"})});inboxView()})}
+async function inboxView(){$("steps").innerHTML="";clearInterval(iv);
+ const load=async()=>{try{const r=await fetch("/api/inbox",{headers:{"x-staff-key":KEY}});if(r.status===401){KEY="";return render()}drawInbox(await r.json())}catch(e){$("view").innerHTML='<p class="h">Could not load requests.</p>'}};
+ await load();iv=setInterval(()=>{if(tab==="i")load();else clearInterval(iv)},20000)}
+/* ---- device data from the Device Specs API (through /api/catalog and /api/spec) ---- */
+const SPEC={},META={};
+const mk=(b,n)=>b+"|"+String(n).toLowerCase().replace(/^(apple|samsung|google|huawei|sony|xiaomi)\s+/,"").replace(/[^a-z0-9]/g,"");
+const HEXES=[[/black|midnight|onyx|obsidian|jet|eclipse/i,"#111111"],[/graphite|charcoal|gunmetal|anthracite/i,"#41434a"],[/gr[ae]y|slate|storm|stone/i,"#5b5e66"],[/white|ivory|cream|pearl|starlight|porcelain|chalk|snow/i,"#f4f4f4"],[/silver|platinum|steel|alumin|moon/i,"#c9ccd3"],[/gold|champagne|sand|desert|bronze|titanium|natural/i,"#d8bf8d"],[/blue|navy|ocean|sierra|azure|sky|cobalt|indigo|teal/i,"#4c7bd6"],[/green|mint|sage|olive|emerald|forest|jade/i,"#4f9a6b"],[/red|crimson|ruby|scarlet|coral/i,"#d0384a"],[/purple|violet|lavender|lilac|amethyst|orchid/i,"#8a63c7"],[/pink|rose|blush|peach|peony/i,"#e9a3bd"],[/yellow|lemon|sunshine/i,"#ecd24f"],[/orange|copper|amber|cosmic/i,"#e8873a"]];
+function hexFor(n){for(const[re,h]of HEXES)if(re.test(n))return h;return"#b8b8b8"}
+function colourList(d){const s=d&&SPEC[mk(d[0],d[2])];return s&&s.c&&s.c.length?s.c.map(n=>[n,hexFor(n)]).concat([COLOURS[COLOURS.length-1]]):COLOURS}
+function specObj(d){const s=SPEC[mk(d[0],d[2])];return(s&&s.sp)||{}}
+function specYear(d){const k=mk(d[0],d[2]);return(SPEC[k]&&SPEC[k].y)||(META[k]&&META[k].y)||0}
+function specLine(d){const sp=specObj(d);return[specYear(d),sp.scr,sp.chip,sp.ram&&sp.ram+" RAM",sp.bat,sp.cam&&sp.cam+" camera"].filter(Boolean).join(" · ")}
+async function loadSpec(d){const k=mk(d[0],d[2]);if(SPEC[k]!==undefined)return;SPEC[k]=null;
+ try{const r=await fetch("/api/spec?brand="+encodeURIComponent(d[0])+"&model="+encodeURIComponent(d[2]));const j=r.ok?await r.json():{};SPEC[k]=j&&(j.c||j.sp||j.s)?j:{}}catch(e){SPEC[k]={}}
+ if(step===3&&(sl==="colour"||sl==="storage")&&dev[mi]===d&&!(STAFF&&tab!=="v")&&MODE==="valuer")render()}
+function mergeCatalog(c){if(!c||c.source!=="devicespecs")return 0;let n=0;const have=new Set(dev.map(d=>mk(d[0],d[2])));
+ for(const[b,list]of Object.entries(c.brands||{})){if(!BR.includes(b))continue;
+  for(const m of list){const k=mk(b,m.n);if(m.y)META[k]={y:m.y};if(have.has(k))continue;have.add(k);
+   dev.push([b,TY[m.t]?m.t:"phone",m.n,(m.s&&m.s.length?m.s:[128,256]),null]);n++}}
+ return n}
+async function loadCatalog(){try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);const r=await fetch("/api/catalog",{signal:ac.signal});clearTimeout(t);if(!r.ok)return;
+ if(mergeCatalog(await r.json())){if(MODE==="repair"&&!STAFF){if(rb.sl==="model")render()}else if(!(STAFF&&tab!=="v")&&(step<3||sl==="model"))render()}}catch(e){}}
+async function dataView(){
+ $("steps").innerHTML="";clearInterval(iv);const v=$("view"),H={headers:{"x-staff-key":KEY}};
+ v.innerHTML='<h2>Device data</h2><p class="h">Models, storage sizes, colours and specs come from the Device Specs API.</p><div class="panel" id="dstat"><p class="h">Checking…</p></div><button class="pill" id="dref">Refresh from the API now</button><div class="panel" style="margin-top:14px"><p class="h" style="margin:0 0 8px">Check one model</p><select id="dpb" class="pin">'+BR.map(b=>"<option>"+b+"</option>").join("")+'</select><input id="dpm" class="pin" placeholder="Model, e.g. iPhone 15" aria-label="Model"><button class="pill solid wide" id="dgo">Check this model</button><pre id="dout" style="white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;font-size:.75rem;margin:10px 0 0" hidden></pre></div>';
+ const stat=async q=>{try{const r=await fetch("/api/catalog?"+q,H);if(r.status===401){KEY="";return render()}const d=await r.json();
+  $("dstat").innerHTML=!d.configured?'<p class="h" style="margin:0"><strong>Not connected.</strong> '+esc(d.message||"")+'<br>The pages are using their built-in device lists.</p>'
+   :'<p class="h" style="margin:0 0 8px"><strong>Connected</strong> to '+esc(d.host)+' · lookups today '+d.lookupsToday+' of '+d.lookupLimit+' · models from '+d.minYear+' onwards</p>'+Object.entries(d.brands).map(([b,x])=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)"><span>'+esc(b)+'</span><span class="h" style="margin:0">'+(x.error?'<b>'+esc(x.error)+'</b>'+(x.stale?" (using saved list, "+x.count+(x.count===1?" model)":" models)"):""):x.count+(x.count===1?" model":" models")+" · updated "+esc((x.updated||"").slice(0,10)))+'</span></div>').join("")}
+  catch(e){$("dstat").innerHTML='<p class="h">Could not check just now.</p>'}};
+ stat("status=1");
+ $("dref").onclick=async()=>{$("dref").disabled=true;$("dstat").innerHTML='<p class="h">Refreshing…</p>';await stat("refresh=1");$("dref").disabled=false};
+ $("dgo").onclick=async()=>{const o=$("dout");o.hidden=false;o.textContent="Checking…";try{const r=await fetch("/api/catalog?probe="+encodeURIComponent($("dpb").value+"|"+$("dpm").value),H);const d=await r.json();
+  o.textContent=d.ok?"The API replied. Fields it sent:\n"+d.rawKeys.join(", ")+"\n\nWhat the page reads from it:\n"+JSON.stringify(d.normalised,null,1):"Problem: "+(d.error||"no answer")}catch(e){o.textContent="Could not check just now."}}}
+/* ---- book a repair (customers) ---- */
+let MODE="valuer";
+const rbNew=()=>({brand:"",type:"",mi:-2,issues:[],sl:"brand"});
+let rb=rbNew();
+function rbIssues(type){const o=Object.entries(parts[type].f).map(([k,v])=>[k,v[0],FIC[k]||"tool"]);o.push(["battery","Battery problem","bat3"],["other","Something else","tool"]);return o}
+function rbLabels(){const l=rbIssues(rb.type);return rb.issues.map(k=>(l.find(x=>x[0]===k)||[k,k])[1])}
+function rbModel(){return rb.mi>=0?dev[rb.mi][2]:"(model not listed)"}
+function repairRender(){
+ const v=$("view"),on=(q,f)=>document.querySelectorAll(q).forEach(e=>e.onclick=()=>f(e));
+ const n=rb.sl==="brand"?1:rb.sl==="type"?2:3;
+ $("steps").innerHTML=rb.sl==="done"?"":["1  Brand","2  Type","3  Your repair"].map((x,i)=>`<div class="${i+1===n?"on":i+1<n?"done":""}">${x}</div>`).join("");
+ if(rb.sl==="brand"){
+  v.innerHTML=`<h2>Who made your device?</h2><p class="h">Pick the brand to book a repair.</p><div class="grid">${BR.map(b=>chk(`<div class="lg">${logo(b)}</div><strong style="font-size:1.1rem">${b}</strong>`,rb.brand===b,`data-rb="${b}"`)).join("")}</div>`;
+  on("[data-rb]",e=>{rb.brand=e.dataset.rb;rb.sl="type";repairRender()})}
+ else if(rb.sl==="type"){
+  v.innerHTML=`<button class="back" id="rbk">‹ Brands</button><h2>What needs repairing?</h2><p class="h">${rb.brand}</p><div class="grid">${Object.keys(TY).map(t=>{const has=dev.some(d=>d[0]===rb.brand&&d[1]===t);return `<button class="opt t" role="radio" aria-checked="false" data-rt="${t}" ${has?"":"disabled"}>${has?back(t==="laptop"?"laptop":t,rb.brand,"x",COLS[rb.brand]).replace('width="','data-w="').replace(/height="\d+"/,""):""}<strong>${tl(rb.brand,t)}</strong>${has?"":"<small>Not available</small>"}</button>`}).join("")}</div>`;
+  $("rbk").onclick=()=>{rb.sl="brand";repairRender()};
+  on("[data-rt]",e=>{rb.type=e.dataset.rt;rb.mi=-2;rb.issues=[];rb.sl="model";repairRender()})}
+ else if(rb.sl==="model"){
+  const L=dev.map((d,i)=>[d,i]).filter(([d])=>d[0]===rb.brand&&d[1]===rb.type);
+  v.innerHTML=`<div class="slide"><button class="back" id="rbk">‹ Back</button><p class="h">Question 1 of 3</p><div class="bar"><i style="width:33%"></i></div><h2>${ico("phone")}Choose your ${rb.type==="laptop"?"model":TY[rb.type].toLowerCase().slice(0,-1)}</h2><p class="h">${rb.brand} ${tl(rb.brand,rb.type).toLowerCase()}</p><div class="grid">${L.map(([m,i])=>chk(`${back(rb.type,rb.brand,m[2],COLS[rb.brand])}<strong>${m[2]}</strong>`,i===rb.mi,`data-rm="${i}"`)).join("")}${chk(`${ico("tool","big-ic")}<strong>My model isn't listed</strong>`,rb.mi===-1,`data-rm="-1"`)}</div></div>`;
+  $("rbk").onclick=()=>{rb.sl="type";repairRender()};
+  on("[data-rm]",e=>{rb.mi=+e.dataset.rm;rb.sl="issues";repairRender()})}
+ else if(rb.sl==="issues"){
+  v.innerHTML=`<div class="slide"><button class="back" id="rbk">‹ Back</button><p class="h">Question 2 of 3</p><div class="bar"><i style="width:66%"></i></div><h2>${ico("tool")}What is wrong with it?</h2><p class="h">Select all that apply.</p><div class="grid">${rbIssues(rb.type).map(([k,l,ic])=>`<button class="opt" role="checkbox" aria-checked="${rb.issues.includes(k)}" data-ri="${k}">${ico(ic,"big-ic")}<strong>${l}</strong></button>`).join("")}</div><div id="rberr" class="note w" hidden>Pick at least one so we know what to look at.</div><button class="go" id="rbc">Continue</button></div>`;
+  $("rbk").onclick=()=>{rb.sl="model";repairRender()};
+  on("[data-ri]",e=>{const k=e.dataset.ri;rb.issues=rb.issues.includes(k)?rb.issues.filter(x=>x!==k):[...rb.issues,k];e.setAttribute("aria-checked",rb.issues.includes(k));$("rberr").hidden=true});
+  $("rbc").onclick=()=>{if(!rb.issues.length){$("rberr").hidden=false;return}rb.sl="details";repairRender()}}
+ else if(rb.sl==="details"){
+  v.innerHTML=`<div class="slide"><button class="back" id="rbk">‹ Back</button><p class="h">Question 3 of 3</p><div class="bar"><i style="width:100%"></i></div><h2>${ico("send")}Your details</h2><p class="h">${esc(rb.brand+" "+rbModel()+" · "+rbLabels().join(", "))}</p><div class="panel" style="margin-top:12px"><input id="rbn" class="pin" placeholder="Your name" aria-label="Your name"><input id="rbp" class="pin" type="tel" inputmode="tel" placeholder="Your WhatsApp number" aria-label="Your WhatsApp number" required><textarea id="rbm" class="pin" style="height:92px;border-radius:18px;padding:12px 18px" placeholder="Anything else we should know? (optional)" aria-label="Message"></textarea><input id="rbh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div id="rberr" class="note w" hidden></div><button class="pill solid wide" id="rbs">${ico("send")} Request a repair</button><p class="h" style="font-size:.8rem;margin:10px 0 0">We'll only use your number to reply about this repair.</p></div></div>`;
+  $("rbk").onclick=()=>{rb.sl="issues";repairRender()};$("rbs").onclick=rbSend}
+ else{
+  v.innerHTML=`<div class="slide"><div class="done"><div class="tick">✓</div><h3 style="margin:0 0 6px">Booking request sent</h3><p class="h" style="margin:0">We'll message you on WhatsApp to confirm the price and a time.</p></div><button class="pill wide" id="rbagain" style="margin-top:16px">Book another repair</button></div>`;
+  $("rbagain").onclick=()=>{rb=rbNew();repairRender()}}
+ window.scrollTo(0,0)}
+async function rbSend(){
+ const err=$("rberr");err.hidden=true;const ph=$("rbp").value;
+ if(ph.replace(/\D/g,"").length<10){err.textContent="Please enter your WhatsApp number so we can reply.";err.hidden=false;$("rbp").focus();return}
+ const btn=$("rbs");btn.disabled=true;
+ const labels=rbLabels(),message=$("rbm").value.trim(),model=rb.brand+" "+rbModel();
+ const desc="Repair booking\nDevice: "+model+"\nProblem: "+labels.join(", ")+(message?"\nMessage: "+message:"");
+ try{
+  const r=await fetch("/api/submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kind:"repair",name:$("rbn").value,phone:ph,website:$("rbh").value,model,desc,details:{brand:rb.brand,type:rb.type,model:rb.mi>=0?dev[rb.mi][2]:"",repairs:labels,message}})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||"fail")}
+  rb.sl="done";repairRender()}
+ catch(e){btn.disabled=false;err.innerHTML=(e.message&&e.message!=="fail"?esc(e.message)+". ":"")+'Couldn\'t send that. Please try again, or <a href="'+wl("Hi Nano Tech, I'd like to book a repair.\n"+desc)+'" target="_blank" rel="noopener">message us on WhatsApp</a>.';err.hidden=false}}
+
+const MAIN=document.querySelector("main");
+function showFront(w){$("front").hidden=false;$("fhome").hidden=w!=="home";$("fdoors").hidden=w!=="doors";MAIN.hidden=true;window.scrollTo(0,0)}
+function leaveFront(){$("front").hidden=true;MAIN.hidden=false;window.scrollTo(0,0)}
+$("fbegin").onclick=()=>showFront("doors");
+$("fback").onclick=()=>showFront("home");
+$("dTrade").onclick=()=>{STAFF=false;MODE="valuer";leaveFront();render()};
+$("dRepair").onclick=()=>{STAFF=false;MODE="repair";rb=rbNew();leaveFront();render()};
+$("dStaff").onclick=()=>{if(location.protocol==="file:"){alert("The staff area needs the live website. Open this page from your website address instead of as a downloaded file.");return}STAFF=true;MODE="valuer";leaveFront();render()};
+$("tomenu").onclick=()=>showFront("doors");
+if(location.hash==="#repair")MODE="repair";
+if(location.hash==="#staff"||location.hash==="#trade"||location.hash==="#repair")leaveFront();else showFront("home");
+async function boot(){try{const r=await fetch("/api/prices");if(r.ok)applyOv(await r.json())}catch(e){}render();loadCatalog()}
+boot();
+</script></main></body></html>
